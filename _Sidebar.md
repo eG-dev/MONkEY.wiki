@@ -6,3 +6,11 @@
 ## Operate
 
 * [Configuration](https://github.com/eG-dev/MONkEY/wiki/Configuration)
+
+## Test
+
+* [Codespaces Image Testing](https://github.com/eG-dev/MONkEY/wiki/Codespaces-Image-Testing)
+
+## Develop
+
+* [Codespaces Development](https://github.com/eG-dev/MONkEY/wiki/Codespaces-Development)
