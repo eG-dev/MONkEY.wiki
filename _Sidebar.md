@@ -23,3 +23,8 @@
 
 * [Codespaces Development](https://github.com/eG-dev/MONkEY/wiki/Codespaces-Development)
 * [Development and Testing](https://github.com/eG-dev/MONkEY/wiki/Development-and-Testing)
+* [Translation Contributions](https://github.com/eG-dev/MONkEY/wiki/Translation-Contributions)
+
+## Maintain
+
+* [Builds and Releases](https://github.com/eG-dev/MONkEY/wiki/Builds-and-Releases)

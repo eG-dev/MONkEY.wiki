@@ -14,7 +14,7 @@ cloud rebuilds have not yet been verified; treat this profile as experimental.
 ## Review a Pending Release
 
 Use this profile to manually approve the actual image built by the
-[prerelease workflow](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/.github/workflows/ghcr-prerelease.yml), before its
+[prerelease workflow](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/.github/workflows/ghcr-prerelease.yml), before its
 protected `release` environment approval publishes anything to GHCR. The
 verification job must have succeeded and uploaded its `verified-image` artifact;
 the overall workflow may still be waiting for approval.
@@ -104,7 +104,7 @@ bash .devcontainer/image-testing/manage.sh reset --confirm
 This removes that profile's application containers and data volume, not the
 development profile's data. Cached release records and Compose settings remain.
 Back up anything needed before resetting. See [Configuration](https://github.com/eG-dev/MONkEY/wiki/Configuration)
-and the [recovery guide](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/development.md#portable-financial-recovery).
+and the [recovery guide](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/development.md#portable-financial-recovery).
 
 Candidate and published-release modes use the same image-testing volume and
 preserve your settings. Back up data before switching images; an older image
@@ -114,4 +114,4 @@ even if a stopped container or previously loaded image still exists locally.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Codespaces-Image-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/wiki/Codespaces-Image-Testing.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Codespaces-Image-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/wiki/Codespaces-Image-Testing.md)

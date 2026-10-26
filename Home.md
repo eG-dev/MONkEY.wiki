@@ -19,8 +19,10 @@ Currency is a display unit, not a currency-conversion service.
 * [Configuration](https://github.com/eG-dev/MONkEY/wiki/Configuration): environment variables, persistent storage and HTTPS.
 * [Backup, Restore and Upgrades](https://github.com/eG-dev/MONkEY/wiki/Backup-Restore-and-Upgrades): complete backups, financial snapshots, upgrades and recovery.
 * [Troubleshooting](https://github.com/eG-dev/MONkEY/wiki/Troubleshooting): logs, readiness, HTTPS, access and storage diagnostics.
-* [Technical guide](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/development.md): existing detailed development, recovery and operational procedures.
+* [Technical guide](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/development.md): existing detailed development, recovery and operational procedures.
 * [Development and Testing](https://github.com/eG-dev/MONkEY/wiki/Development-and-Testing): local setup, locked builds, real-image tests and failure diagnostics.
+* [Translation Contributions](https://github.com/eG-dev/MONkEY/wiki/Translation-Contributions): catalog changes, language registration, completeness and layout review.
+* [Builds and Releases](https://github.com/eG-dev/MONkEY/wiki/Builds-and-Releases): protected tags, candidate review, approval, same-artifact publication and failure handling.
 * [Release notes and deployment assets](https://github.com/eG-dev/MONkEY/releases): choose an exact published version.
 
 ## Scope and Limits
@@ -35,16 +37,16 @@ HTTPS is required for production authentication. Use synthetic financial data
 when evaluating a beta, and preserve full backups before upgrades.
 
 The application bundles its runtime assets, translations, license and third-party
-notices locally. See [the project license](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/LICENSE) and
-[third-party notices](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/THIRD-PARTY-NOTICES.txt).
+notices locally. See [the project license](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/LICENSE) and
+[third-party notices](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/THIRD-PARTY-NOTICES.txt).
 
 ## Documentation Scope
 
 These guides describe the maintained deployment contract. For an exact release,
 use that release's digest-pinned deployment bundle and installation instructions.
-Architecture decisions remain in the [repository ADRs](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/ADR/README.md), and
-unfinished acceptance work remains in the [finish-line plan](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/plans/migration/README.md).
+Architecture decisions remain in the [repository ADRs](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/ADR/README.md), and
+unfinished acceptance work remains in the [finish-line plan](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/plans/migration/README.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Home.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/wiki/Home.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Home.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/wiki/Home.md)

@@ -141,9 +141,9 @@ and [Backup, Restore and Upgrades](https://github.com/eG-dev/MONkEY/wiki/Backup-
 retention and recovery rules.
 
 The authoritative technical decisions are
-[allowance configuration](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/ADR/ADR-0015-monthly-allowance-configuration.md) and
-[allowance execution](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/ADR/ADR-0016-monthly-allowance-execution.md).
+[allowance configuration](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/ADR/ADR-0015-monthly-allowance-configuration.md) and
+[allowance execution](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/ADR/ADR-0016-monthly-allowance-execution.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Monthly-Allowances.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/wiki/Monthly-Allowances.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Monthly-Allowances.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/wiki/Monthly-Allowances.md)
