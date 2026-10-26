@@ -1,15 +1,21 @@
 {
   "schemaVersion": 1,
   "repository": "eG-dev/MONkEY",
-  "sourceRevision": "3920d3e47163bfc62a363f77138065e1508ad8ac",
+  "sourceRevision": "7c4c1c13ec1cafbabe52bbd1f8160770226cfe76",
   "files": {
-    "Codespaces-Development.md": "fba4bc9f06e8182cae4f552fc30deb41cf6ef44736faa90d825a10d6c0cd6405",
-    "Codespaces-Image-Testing.md": "96b873ec05a8cf9c9441405d141ff51da405e83943efe4601d859c3dc351e293",
-    "Configuration.md": "fb3a208fef841642038577999659f9fe6f224f1e3f33bb2a456960246c740013",
-    "Getting-Started.md": "0391cbb22d8dfd4dafa918f449ed923616a6596d4a36069b62a460b607b35f18",
-    "Home.md": "8123dc6d813e5637a71122a52639337fd37f5c074b56e4f78fd06b1a7a6bef6b",
-    "_Footer.md": "b9b0b5648323a24697ef3bbe878ee707c804d71c00c9253728f7ec3aaa071a28",
-    "_Sidebar.md": "fb70489738a03e1e1557793dbb68111631cd3c6f14422cd397bb07ed48bb922f",
+    "Accounts-and-Transactions.md": "aef1fdd49bd153ed5d9d0f4304eb06900935ff6f0998572164bce0f4bcc0da61",
+    "Backup-Restore-and-Upgrades.md": "796625391f211976d60a4dd48bf2070446397b4e0f64d2f87e7babe95b29adbf",
+    "Codespaces-Development.md": "88969471b8c2fb6855b95d708efe6a3982c118ea56ad34fe1314f47cc8770198",
+    "Codespaces-Image-Testing.md": "12244f5f1864c62f6deb278961e57f5b49f04b4a792f014772397031e300da05",
+    "Configuration.md": "d4fb43166cf5d4ab3ddb4217d60ede85f003c44d637c9b75be148ac1cdf5fca5",
+    "Development-and-Testing.md": "56051ab7e94043725610fab11a02a0684713ff40f398e1557a1c0a9c8d45a154",
+    "Getting-Started.md": "0940358a9eeef76b5bd0613c165ca8e37b41814fae54da6680264720727397dc",
+    "Home.md": "3b20d72f32c453040ae7764144daf2323d8d16395744d752e9df64d444f6f685",
+    "Monthly-Allowances.md": "ed04446c3b5118adb739be2c9a9ab9fccdb0236c3d0e294cb28c81a3bf158e6f",
+    "Troubleshooting.md": "7559919bae04b3373a1934a89228d372a6ba583be1e96332775677e71c9be09c",
+    "Users-and-Access.md": "45c3e115f564ed76a3a6c00c31305704408f6992d185d5f80805a6d55e269ef3",
+    "_Footer.md": "2c6f1fc8775fc396b9e7cb90f6eadad413bd27ee6e44cacb820da06c71aac600",
+    "_Sidebar.md": "7c0d20850079ade854c627b7803c41f9e44ec60a807afab0a29024276c88081f",
     "assets/monkey-face.png": "1a700632064e0698b29b65cdd827d729deca6339d49b37072a62d7cc856247eb"
   }
 }

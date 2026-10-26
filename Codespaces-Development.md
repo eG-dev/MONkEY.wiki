@@ -37,12 +37,13 @@ keeps it. Deleting the Codespace/workspace removes it; keep separate backups.
 While the application is running, use another terminal from the repository root:
 
 ```sh
-MONKEY_DATA_PATH="$PWD/.local/codespaces/development" dotnet run --project backend/PocketMonkey.Host --no-launch-profile -- bootstrap-manager
+ASPNETCORE_ENVIRONMENT=Development MONKEY_PUBLIC_URL="https://${CODESPACE_NAME}-4180.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}" MONKEY_DATA_PATH="$PWD/.local/codespaces/development" dotnet run --project backend/PocketMonkey.Host --no-launch-profile -- bootstrap-manager
 ```
 
 There are no default credentials. Enter passwords at the terminal prompt; use
 `recover-manager` for an existing Manager. Personal browser language is independent
-of the instance defaults.
+of the instance defaults. Match the launcher's printed origin if using another
+port; the second terminal does not inherit its child-process environment.
 
 ## Checks and Reset
 
@@ -53,7 +54,7 @@ npm --prefix tests/e2e run test:smoke
 ```
 
 Browser E2E runs against isolated real application images, not the development
-database. Follow [Development and Testing](https://github.com/eG-dev/MONkEY/blob/3920d3e47163bfc62a363f77138065e1508ad8ac/docs/development.md#build-and-verify)
+database. Follow [Development and Testing](https://github.com/eG-dev/MONkEY/wiki/Development-and-Testing)
 for image preparation, full checks and failure diagnostics.
 
 If creation fails, fix the reported cause and rerun
@@ -73,4 +74,4 @@ image-testing volume. Never reset or prune data you need to retain.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Codespaces-Development.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/3920d3e47163bfc62a363f77138065e1508ad8ac/docs/wiki/Codespaces-Development.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Codespaces-Development.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7c4c1c13ec1cafbabe52bbd1f8160770226cfe76/docs/wiki/Codespaces-Development.md)
