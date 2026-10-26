@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "repository": "eG-dev/MONkEY",
+  "sourceRevision": "283b9a4551481b20f55ff3a7194fdeff1f87adb6",
+  "files": {
+    "Configuration.md": "4ffe1a39d0aac5524a6bd61c481ed76e50e4187d76bb4512cda78ca2d13420d2",
+    "Getting-Started.md": "e886e6e4e9619e435507096f280616f0eafe238a3072da8bbf292f002765766a",
+    "Home.md": "2cd8c97d5c38fa2768c169ff824b90c7334c661c28f157448d2f2df58b926484",
+    "_Footer.md": "12826545285a607b9e84b0c7fda0e60b5622e323a10f0680d120ecd80ca94bef",
+    "_Sidebar.md": "4c2e14a13d062c48c22d0cc50d15645cd5979565b131c0a4a6355b135c66be93",
+    "assets/monkey-face.png": "1a700632064e0698b29b65cdd827d729deca6339d49b37072a62d7cc856247eb"
+  }
+}
