@@ -74,4 +74,4 @@ image-testing volume. Never reset or prune data you need to retain.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Codespaces-Development.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/wiki/Codespaces-Development.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Codespaces-Development.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/wiki/Codespaces-Development.md)

@@ -11,11 +11,11 @@ the repository root after restoring the locked dependencies.
 
 ## Find the Maintained Text
 
-* [English catalogs](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/web/public/i18n/en/shell.json) are the source and
+* [English catalogs](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/web/public/i18n/en/shell.json) are the source and
   missing-key fallback.
-* [German catalogs](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/web/public/i18n/de/shell.json) must be complete too;
+* [German catalogs](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/web/public/i18n/de/shell.json) must be complete too;
   fallback is not a substitute for delivering a translation.
-* The [language registry](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/web/src/app/i18n/languages.ts) maps each supported
+* The [language registry](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/web/src/app/i18n/languages.ts) maps each supported
   ID to its display name, formatting locale, text direction, bundled catalog and
   Taiga UI language resources.
 
@@ -64,7 +64,7 @@ npm --prefix web run check:catalogs
 npm --prefix web run build
 ```
 
-The [catalog checker](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/web/scripts/check-catalogs.mjs) compares each language
+The [catalog checker](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/web/scripts/check-catalogs.mjs) compares each language
 directory with English. It rejects mismatched files or flattened keys, empty
 messages, invalid ICU syntax and incompatible argument signatures. A successful
 check does not prove that wording is accurate, that every message is used, or
@@ -92,17 +92,17 @@ complete English catalog structure into a new language directory, translate all
 messages and retain complete German and English delivery.
 
 The frontend starting points are the
-[registry](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/web/src/app/i18n/languages.ts) and
-[application configuration](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/web/src/app/app.config.ts): import the local
+[registry](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/web/src/app/i18n/languages.ts) and
+[application configuration](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/web/src/app/app.config.ts): import the local
 catalog, register the required Angular locale data, and supply matching local
 Taiga resources, a native display name and text direction. Selectors and the
 bundled loader use the registry; do not scatter language-specific branches
 through components.
 
 A registry entry alone is **not** complete language support. The backend
-[preference endpoint](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/backend/PocketMonkey.Host/Endpoints/AuthenticationEndpoints.cs)
+[preference endpoint](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/backend/PocketMonkey.Host/Endpoints/AuthenticationEndpoints.cs)
 currently accepts only `de` and `en`, while
-[instance configuration](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/backend/PocketMonkey.Host/Configuration/InstanceSettings.cs)
+[instance configuration](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/backend/PocketMonkey.Host/Configuration/InstanceSettings.cs)
 accepts only `de-DE` and `en-US`. Coordinate those validation contracts, SSR
 negotiation, session/preference handling, configuration documentation and tests
 with the maintainer. Do not advertise saved preferences or an instance default
@@ -124,10 +124,10 @@ month boundaries configured by `TZ`.
 
 See [Users and Access](https://github.com/eG-dev/MONkEY/wiki/Users-and-Access#personal-preferences) for personal
 settings, [Configuration](https://github.com/eG-dev/MONkEY/wiki/Configuration) for instance defaults, and the
-[language and timezone decision](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/ADR/ADR-0004-language-and-timezone.md) for the
+[language and timezone decision](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/ADR/ADR-0004-language-and-timezone.md) for the
 architectural contract. In your pull request, describe the wording or support
 change, checks actually run, layout review and any remaining limitations.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Translation-Contributions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/fe8ef5a36abfeea1560618536d79a2dfd88c6230/docs/wiki/Translation-Contributions.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Translation-Contributions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/wiki/Translation-Contributions.md)
