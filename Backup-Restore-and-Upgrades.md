@@ -115,7 +115,7 @@ services:
 
 Recreate the application with `docker compose -f compose.yaml up -d --no-build`.
 The export directory must be outside `MONKEY_DATA_PATH`. With a repository
-deployment, the checked-in [export override](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/deploy/compose.exports.yaml)
+deployment, the checked-in [export override](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/deploy/compose.exports.yaml)
 provides these settings instead; use it together with the base Compose file.
 
 An initial snapshot is created on first enabled startup. Subsequent checks run at
@@ -226,10 +226,10 @@ does not create a new first Manager. Enter credentials directly into the termina
 never into chat or command arguments. Host access is privileged operator access;
 there is no email recovery.
 
-See the [detailed financial recovery contract](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/development.md#portable-financial-recovery)
-and [recovery decision](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/ADR/ADR-0021-portable-financial-recovery.md) for format
+See the [detailed financial recovery contract](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/development.md#portable-financial-recovery)
+and [recovery decision](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/ADR/ADR-0021-portable-financial-recovery.md) for format
 and safety details.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/wiki/Backup-Restore-and-Upgrades.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/wiki/Backup-Restore-and-Upgrades.md)

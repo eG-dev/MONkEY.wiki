@@ -2,8 +2,8 @@
 
 A monthly allowance automatically credits an account according to its saved
 configuration. It records money in POCKET MONkEY; it does not transfer funds.
-Managers configure allowances. Managers and Members can read every account's
-settings and credit status.
+Managers configure allowances and can read all accounts' settings and credit status.
+Members can read these details for their assigned active accounts.
 
 ## Configure an Allowance
 
@@ -141,9 +141,9 @@ and [Backup, Restore and Upgrades](https://github.com/eG-dev/MONkEY/wiki/Backup-
 retention and recovery rules.
 
 The authoritative technical decisions are
-[allowance configuration](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/ADR/ADR-0015-monthly-allowance-configuration.md) and
-[allowance execution](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/ADR/ADR-0016-monthly-allowance-execution.md).
+[allowance configuration](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/ADR/ADR-0015-monthly-allowance-configuration.md) and
+[allowance execution](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/ADR/ADR-0016-monthly-allowance-execution.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Monthly-Allowances.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/wiki/Monthly-Allowances.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Monthly-Allowances.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/wiki/Monthly-Allowances.md)

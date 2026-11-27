@@ -21,9 +21,9 @@ tooling checks from unverified cloud forwarding, sign-in and persistence.
 
 ## Prerequisites and Locked Restore
 
-Use the SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/global.json), the Node/npm versions
-pinned in [CI](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/.github/workflows/ci.yml) and
-[web/package.json](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/web/package.json), and a supported Linux amd64 Docker
+Use the SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/global.json), the Node/npm versions
+pinned in [CI](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/.github/workflows/ci.yml) and
+[web/package.json](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/web/package.json), and a supported Linux amd64 Docker
 engine for container builds and E2E. Docker Compose is needed for deployment
 rehearsals. Source-only development does not require Docker.
 
@@ -172,7 +172,7 @@ review remain necessary.
 PRs run the bounded smoke suite plus builds, audits, type checks and catalog
 validation. The `full-e2e` PR label requests full coverage. Pushes to `main`,
 manual verification, release verification and image-export runs use the full
-suite. See the [E2E-first decision](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/ADR/ADR-0005-e2e-first-verification.md).
+suite. See the [E2E-first decision](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/ADR/ADR-0005-e2e-first-verification.md).
 
 ## Investigate Failures
 
@@ -190,7 +190,7 @@ On native Linux, concurrent fixture networking can cause a host browser's
 `ERR_NETWORK_CHANGED`. CI isolates Chromium in a pinned Playwright browser-server
 container and connects through `PW_TEST_CONNECT_WS_ENDPOINT` with
 `PW_TEST_CONNECT_EXPOSE_NETWORK=<loopback>`. Follow the
-[isolated-browser procedure](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/development.md#build-and-verify) when reproducing
+[isolated-browser procedure](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/development.md#build-and-verify) when reproducing
 that setup; keep the server version equal to the locked Playwright version.
 
 Use fixture-scoped cleanup. Do not run broad Docker pruning or remove development
@@ -199,7 +199,7 @@ screenshots and public issues.
 
 ## Review a Pending Release
 
-The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/.github/workflows/ghcr-prerelease.yml) runs full
+The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/.github/workflows/ghcr-prerelease.yml) runs full
 verification and exports a `verified-image` Actions artifact before its protected
 `release` environment approval. That artifact contains `verified-image.tar.gz`,
 image inspection, build metadata, Compose/deployment records and `SHA256SUMS`.
@@ -223,4 +223,4 @@ real-host production readiness.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/wiki/Development-and-Testing.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/wiki/Development-and-Testing.md)

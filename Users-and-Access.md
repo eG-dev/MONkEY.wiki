@@ -6,20 +6,22 @@ access; each user manages their own password and personal preferences.
 
 ## Understand the Roles
 
-| Action                                                     | Manager | Member |
-| ---------------------------------------------------------- | ------- | ------ |
-| Read every account, image, balance and retained history    | Yes     | Yes    |
-| Create or rename accounts and change their images          | Yes     | No     |
-| Post openings, deposits and withdrawals                    | Yes     | No     |
-| Configure monthly allowances                               | Yes     | No     |
-| View allowance configuration and credit status             | Yes     | Yes    |
-| View allowance attempt details and failure reasons         | Yes     | No     |
-| Create users, edit access or reset another user's password | Yes     | No     |
-| Change own password, language and theme                    | Yes     | Yes    |
+| Action                                                     | Manager | Member                        |
+| ---------------------------------------------------------- | ------- | ----------------------------- |
+| Read every account, image, balance and retained history    | Yes     | Assigned active accounts only |
+| Create or rename accounts and change their images          | Yes     | No                            |
+| Post openings, deposits and withdrawals                    | Yes     | No                            |
+| Configure monthly allowances                               | Yes     | No                            |
+| View allowance configuration and credit status             | Yes     | Assigned active accounts only |
+| View allowance attempt details and failure reasons         | Yes     | No                            |
+| Create users, edit access or reset another user's password | Yes     | No                            |
+| Change own password, language and theme                    | Yes     | Yes                           |
 
-Users are not assigned to individual accounts. An account named after a child is
-still visible to all signed-in Managers and Members. Personal preferences do not
-grant permission to change financial data.
+Accounts are shared resources and can be assigned to multiple Members. Managers
+can read every account; Members can read only assigned active accounts. Existing
+Members start with no assignments after upgrade. The Manager-only assignment API
+is available; an administration UI is still pending prototype approval. Personal
+preferences do not grant permission to change financial data.
 
 The backend enforces permissions, not just the visible controls. A Member cannot
 gain write access by opening a Manager page or sending a request directly.
@@ -136,9 +138,9 @@ and business timezone separately through [Configuration](https://github.com/eG-d
 See [Accounts and Transactions](https://github.com/eG-dev/MONkEY/wiki/Accounts-and-Transactions) and
 [Monthly Allowances](https://github.com/eG-dev/MONkEY/wiki/Monthly-Allowances) for the financial workflows. The
 authoritative access rules are recorded in
-[shared-instance access](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/ADR/ADR-0003-shared-instance-access.md) and
-[local authentication](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/ADR/ADR-0008-local-authentication.md).
+[shared-instance access](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/ADR/ADR-0003-shared-instance-access.md) and
+[local authentication](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/ADR/ADR-0008-local-authentication.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/wiki/Users-and-Access.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/wiki/Users-and-Access.md)

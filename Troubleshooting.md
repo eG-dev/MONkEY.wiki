@@ -94,7 +94,7 @@ off Secure cookies, bypass certificate checks or weaken origin/CSRF validation.
 Check that the proxy forwards to the web service's container port `8080` using the
 deployment's actual network. A containerized proxy's `127.0.0.1` is its own
 container, not the application or Docker host. The host-loopback proxy example in
-the [technical guide](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/development.md#host-https-reverse-proxy) is specifically
+the [technical guide](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/development.md#host-https-reverse-proxy) is specifically
 for a proxy on the same host.
 
 Trust forwarded headers only from the proxy IP addresses or CIDRs actually seen
@@ -122,9 +122,10 @@ the [interactive operator recovery procedure](https://github.com/eG-dev/MONkEY/w
 for an existing Manager. Verify the command's reported data directory before
 entering credentials. Recovery against another volume cannot repair this instance.
 
-Members can read every account but cannot perform business writes. A missing
-write control or a rejected business write may be correct authorization, not a
-deployment failure. Never change roles directly in SQLite to bypass it.
+Members can read only assigned active accounts and cannot perform business writes.
+A missing account, write control or rejected business write may be correct
+authorization, not a deployment failure. Never change roles directly in SQLite
+to bypass it.
 
 ## Accounts or Images Appear Missing
 
@@ -187,9 +188,9 @@ route, sign-in or one operation. Include only a short redacted log excerpt and
 use synthetic records for screenshots and reproduction.
 
 Report through [GitHub Issues](https://github.com/eG-dev/MONkEY/issues) following
-the [contribution guide](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/CONTRIBUTING.md). Do not publish credentials or
+the [contribution guide](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/CONTRIBUTING.md). Do not publish credentials or
 private financial data to make a report easier to reproduce.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/95e8e5f095d08d9245439c9830f9d25d2b3b231d/docs/wiki/Troubleshooting.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/wiki/Troubleshooting.md)
