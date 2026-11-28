@@ -43,7 +43,7 @@ without gaining financial-write permissions.
 
 Currency is an instance-wide display unit. Changing EUR to USD relabels values;
 it never performs conversion or silently rewrites financial history. Follow the
-[currency decision](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/ADR/ADR-0011-currency-display-unit.md).
+[currency decision](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/ADR/ADR-0011-currency-display-unit.md).
 
 Timestamps remain UTC. Allowance periods and the daily export slot use `TZ`,
 independently of browser timezone. The backend reads `TZ` explicitly; changing
@@ -55,7 +55,7 @@ Retention uses UTC calendar months, independently of `TZ`. Cleanup runs at start
 and daily, preserving balances, openings, audit and durable financial safety
 records. Increasing retention cannot recover deleted transaction details. Set it
 to `0` before starting a restored database if automatic pruning must stay disabled.
-See the [retention decision](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
+See the [retention decision](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
 
 ## Storage and Permissions
 
@@ -92,8 +92,8 @@ does not by itself create another export.
 
 Financial exports omit Identity users, passwords, authentication keys and images.
 Copy them off-host, but also maintain full-volume backups. See the
-[export and import procedures](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/development.md#portable-financial-recovery).
+[export and import procedures](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/development.md#portable-financial-recovery).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/wiki/operators/Configuration.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/wiki/operators/Configuration.md)

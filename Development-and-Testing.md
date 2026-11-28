@@ -16,9 +16,9 @@ and keep development, automated-test and image-review storage separate.
 
 ## Prerequisites and Locked Restore
 
-Install Git for Windows, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/global.json),
-and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/.github/workflows/ci.yml) and
-[web/package.json](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/web/package.json). Open a new PowerShell terminal after
+Install Git for Windows, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/global.json),
+and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/.github/workflows/ci.yml) and
+[web/package.json](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/web/package.json). Open a new PowerShell terminal after
 installation, clone the repository, and change to its root. Check the tools:
 
 ```powershell
@@ -51,11 +51,14 @@ configure its approved CA trust; never disable certificate verification.
 
 ## First Local Manager
 
-There are no default credentials. After restoring, create a Manager **before**
-starting the development launcher. If the launcher is already running, press
-Ctrl+C in its terminal and wait for both processes to stop first. `dotnet run`
-builds the backend; on Windows, the running backend can lock its build output.
-From the repository root in PowerShell:
+There are no default credentials. Start the development launcher and create the
+first Manager in the browser, then sign in. Restrict access to a new or restored
+empty instance until setup completes; any visitor who reaches it can claim it.
+
+Alternatively, create the Manager with the host command before starting the
+launcher. If the launcher is already running, press Ctrl+C in its terminal and
+wait for both processes to stop first: on Windows, `dotnet run` can otherwise
+encounter locked backend build output. From the repository root in PowerShell:
 
 ```powershell
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
@@ -66,9 +69,9 @@ dotnet run --project backend/PocketMonkey.Host --no-launch-profile -- bootstrap-
 
 The command prints the data directory before prompting: confirm it is this
 checkout's `.local\dev`. Enter a username and password at the terminal prompts;
-passwords are hidden and must have at least 12 characters, uppercase and
+passwords are hidden and must have 12 to 32 UTF-16 code units, uppercase and
 lowercase letters, and a digit. Never put passwords in arguments or chat.
-Confirm the password and check for `operator_success`. Bootstrap only works
+Confirm the password and check for the success message. Bootstrap only works
 when there are no users. For an existing Manager, stop the launcher and use
 `recover-manager` instead; it resets the password and requires a change at login.
 
@@ -194,7 +197,7 @@ validation. Repository checks and application builds run in parallel; production
 image verification follows only when both succeed. The `full-e2e` PR label
 requests full coverage. Pushes to `main`, manual verification, release verification
 and image-export runs use the full suite. See the
-[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/ADR/ADR-0005-e2e-first-verification.md).
+[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/ADR/ADR-0005-e2e-first-verification.md).
 
 Repository administrators must update branch protection or rulesets to require
 all three new CI checks: **Repository checks**, **Application builds**, and
@@ -219,7 +222,7 @@ On native Linux, concurrent fixture networking can cause a host browser's
 `ERR_NETWORK_CHANGED`. CI isolates Chromium in a pinned Playwright browser-server
 container and connects through `PW_TEST_CONNECT_WS_ENDPOINT` with
 `PW_TEST_CONNECT_EXPOSE_NETWORK=<loopback>`. Follow the
-[isolated-browser procedure](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/development.md#build-and-verify) when reproducing
+[isolated-browser procedure](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/development.md#build-and-verify) when reproducing
 that setup; keep the server version equal to the locked Playwright version.
 
 Use fixture-scoped cleanup. Do not run broad Docker pruning or remove development
@@ -228,7 +231,7 @@ screenshots and public issues.
 
 ## Review a Pending Release
 
-The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/.github/workflows/ghcr-prerelease.yml) runs full
+The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/.github/workflows/ghcr-prerelease.yml) runs full
 verification and exports a `verified-image` Actions artifact before its protected
 `release` environment approval. That artifact contains `verified-image.tar.gz`,
 image inspection, build metadata, Compose/deployment records, deployment guidance
@@ -249,4 +252,4 @@ or proves real-host production readiness.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/wiki/contributors/Development-and-Testing.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/wiki/contributors/Development-and-Testing.md)

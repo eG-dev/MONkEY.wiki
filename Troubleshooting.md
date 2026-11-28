@@ -94,7 +94,7 @@ off Secure cookies, bypass certificate checks or weaken origin/CSRF validation.
 Check that the proxy forwards to the web service's container port `8080` using the
 deployment's actual network. A containerized proxy's `127.0.0.1` is its own
 container, not the application or Docker host. The host-loopback proxy example in
-the [technical guide](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/development.md#host-https-reverse-proxy) is specifically
+the [technical guide](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/development.md#host-https-reverse-proxy) is specifically
 for a proxy on the same host.
 
 Trust forwarded headers only from the proxy IP addresses or CIDRs actually seen
@@ -111,6 +111,10 @@ persists; do not replay captured credentials or remove the antiforgery check.
 There is no public registration, default password or email recovery. Bootstrap
 creates the first Manager only while the installation has no users. A restored
 complete installation already contains its users; financial-only recovery does not.
+Restrict access before starting an empty instance because any reachable visitor
+can create the first Manager. If setup reports temporary storage contention,
+retry; if it reports that setup is complete, sign in instead. Setup has its own
+instance-wide limit of twenty attempts per minute.
 
 Five failed password attempts lock an account for fifteen minutes. Login also
 has an instance-wide rate limit of twenty attempts per minute. Stop repeated
@@ -188,9 +192,9 @@ route, sign-in or one operation. Include only a short redacted log excerpt and
 use synthetic records for screenshots and reproduction.
 
 Report through [GitHub Issues](https://github.com/eG-dev/MONkEY/issues) following
-the [contribution guide](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/CONTRIBUTING.md). Do not publish credentials or
+the [contribution guide](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/CONTRIBUTING.md). Do not publish credentials or
 private financial data to make a report easier to reproduce.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/wiki/operators/Troubleshooting.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/wiki/operators/Troubleshooting.md)

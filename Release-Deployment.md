@@ -6,6 +6,9 @@ setup and recovery, use the Getting Started and Backup, Restore and Upgrades
 guides; each release bundle links to the matching source revision.
 
 Configure HTTPS, the reverse proxy and instance settings in `compose.yaml`.
+Restrict network access to trusted operators before starting a new or restored
+empty instance until the first Manager is created. HTTPS alone does not prevent
+another visitor from claiming it.
 For an existing installation, retain its exact Compose project name, data volume
 and configuration; a different project name can select empty storage.
 
@@ -15,7 +18,8 @@ docker compose -f compose.yaml pull
 docker compose -f compose.yaml up -d --no-build
 ```
 
-Create the first Manager interactively:
+On releases that support web setup, create the first Manager at the configured
+HTTPS URL and then sign in. Alternatively, or on older releases, use:
 
 ```sh
 docker compose -f compose.yaml exec app dotnet /app/backend/PocketMonkey.Host.dll bootstrap-manager
@@ -28,4 +32,4 @@ Financial exports are not full backups. Keep passwords out of Compose.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Release-Deployment.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/wiki/operators/Release-Deployment.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Release-Deployment.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/wiki/operators/Release-Deployment.md)
