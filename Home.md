@@ -31,7 +31,7 @@ Install and look after a POCKET MONkEY instance:
 
 * [Development and Testing](https://github.com/eG-dev/MONkEY/wiki/Development-and-Testing): local setup, locked builds, real-image tests and failure diagnostics.
 * [Translation Contributions](https://github.com/eG-dev/MONkEY/wiki/Translation-Contributions): catalog changes, language registration, completeness and layout review.
-* [Technical guide](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/development.md): detailed development, recovery and operational procedures.
+* [Technical guide](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/development.md): detailed development, recovery and operational procedures.
 
 ## For Maintainers
 
@@ -49,16 +49,16 @@ HTTPS is required for production authentication. Use synthetic financial data
 when evaluating a beta, and preserve full backups before upgrades.
 
 The application bundles its runtime assets, translations, license and third-party
-notices locally. See [the project license](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/LICENSE) and
-[third-party notices](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/THIRD-PARTY-NOTICES.txt).
+notices locally. See [the project license](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/LICENSE) and
+[third-party notices](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/THIRD-PARTY-NOTICES.txt).
 
 ## Documentation Scope
 
 These guides describe the maintained deployment contract. For an exact release,
 use that release's digest-pinned deployment bundle and installation instructions.
-Architecture decisions remain in the [repository ADRs](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/ADR/README.md), and
-unfinished acceptance work remains in the [finish-line plan](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/plans/migration/README.md).
+Architecture decisions remain in the [repository ADRs](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/ADR/README.md), and
+unfinished acceptance work remains in the [finish-line plan](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/plans/migration/README.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Home.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/wiki/Home.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Home.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/wiki/Home.md)
