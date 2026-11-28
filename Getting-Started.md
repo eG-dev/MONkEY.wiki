@@ -12,7 +12,7 @@ records. Start with synthetic data while the application is in pre-release.
 * `curl`, `sha256sum` and `tar` for the POSIX-shell download commands below.
 
 The current
-[technical guide](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/development.md#docker-compose-configuration) describes host
+[technical guide](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/development.md#docker-compose-configuration) describes host
 networking, mounts and an existing Traefik reverse proxy.
 
 ## Download a Release
@@ -68,7 +68,7 @@ the existing instance. Preserve your settings when adopting a new release bundle
 do not blindly overwrite your configured Compose file.
 
 Arrange HTTPS termination and Docker networking using the
-[reverse-proxy guide](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/development.md#host-https-reverse-proxy).
+[reverse-proxy guide](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/development.md#host-https-reverse-proxy).
 Trust only the actual proxy addresses when forwarded headers are needed. Do not
 disable Secure cookies or trust every network to make authentication work.
 Before starting a new instance, restrict network access to trusted operators
@@ -103,7 +103,7 @@ starting the restored instance.
 
 For an existing Manager who cannot sign in, use `recover-manager` instead of
 trying to bootstrap another first Manager. See the
-[Manager recovery procedure](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/README.md#first-manager-and-password-reset).
+[Manager recovery procedure](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/README.md#first-manager-and-password-reset).
 
 ## Stop, Restart and Preserve Data
 
@@ -119,9 +119,9 @@ not a recovery method.
 Before an upgrade, stop the application and back up the complete data volume and
 private configuration. Financial JSON exports are useful but exclude users,
 credentials, keys and images; they are not full-installation backups. Follow the
-[financial recovery guide](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/development.md#portable-financial-recovery) and
+[financial recovery guide](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/development.md#portable-financial-recovery) and
 the release's upgrade instructions. Reverting an image does not undo migrations.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/wiki/operators/Getting-Started.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/wiki/operators/Getting-Started.md)

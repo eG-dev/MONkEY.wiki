@@ -16,9 +16,9 @@ and keep development, automated-test and image-review storage separate.
 
 ## Prerequisites and Locked Restore
 
-Install Git for Windows, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/global.json),
-and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/.github/workflows/ci.yml) and
-[web/package.json](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/web/package.json). Open a new PowerShell terminal after
+Install Git for Windows, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/global.json),
+and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/.github/workflows/ci.yml) and
+[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/app/web/package.json). Open a new PowerShell terminal after
 installation, clone the repository, and change to its root. Check the tools:
 
 ```powershell
@@ -38,7 +38,7 @@ absolute executable path in PowerShell before running that checker, for example
 `$env:JQ_EXECUTABLE = 'C:\tools\jq\jq.exe'` using your actual path.
 
 ```powershell
-npm --prefix web ci --ignore-scripts
+npm --prefix app/web ci --ignore-scripts
 npm --prefix tests/e2e ci --ignore-scripts
 dotnet tool restore --configfile NuGet.Config
 dotnet restore PocketMonkey.slnx --locked-mode --configfile NuGet.Config
@@ -64,7 +64,7 @@ encounter locked backend build output. From the repository root in PowerShell:
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
 $env:MONKEY_PUBLIC_URL = 'http://127.0.0.1:4180'
 $env:MONKEY_DATA_PATH = Join-Path (Get-Location).Path '.local\dev'
-dotnet run --project backend/PocketMonkey.Host --no-launch-profile -- bootstrap-manager
+dotnet run --project app/backend/PocketMonkey.Host --no-launch-profile -- bootstrap-manager
 ```
 
 The command prints the data directory before prompting: confirm it is this
@@ -83,7 +83,7 @@ bootstrap error.
 ## Start Source Development
 
 ```powershell
-npm --prefix web run dev
+npm --prefix app/web run dev
 ```
 
 The launcher starts `dotnet watch` and Angular's SSR development server, prints
@@ -99,7 +99,7 @@ Occupied ports fail startup without terminating another process. Choose unused
 ports if needed:
 
 ```powershell
-npm --prefix web run dev -- --web-port 4182 --backend-port 5182
+npm --prefix app/web run dev -- --web-port 4182 --backend-port 5182
 ```
 
 The launcher defaults to German, EUR and Europe/Berlin unless their supported
@@ -113,9 +113,9 @@ an executable can remain locked. After restoring dependencies:
 
 ```powershell
 dotnet build PocketMonkey.slnx --configuration Release -p:RestoreLockedMode=true
-npm --prefix web run check:catalogs
-npm --prefix web run check:about
-npm --prefix web run build
+npm --prefix app/web run check:catalogs
+npm --prefix app/web run check:about
+npm --prefix app/web run build
 npm --prefix tests/e2e run check
 ```
 
@@ -153,7 +153,7 @@ Build through the repository wrapper so build identity and local notice assets
 are prepared consistently:
 
 ```powershell
-npm --prefix web run build:image
+npm --prefix app/web run build:image
 npm --prefix tests/e2e exec -- playwright install chromium
 npm --prefix tests/e2e run test:smoke
 ```
@@ -197,7 +197,7 @@ validation. Repository checks and application builds run in parallel; production
 image verification follows only when both succeed. The `full-e2e` PR label
 requests full coverage. Pushes to `main`, manual verification, release verification
 and image-export runs use the full suite. See the
-[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/ADR/ADR-0005-e2e-first-verification.md).
+[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/ADR/ADR-0005-e2e-first-verification.md).
 
 Repository administrators must update branch protection or rulesets to require
 all three new CI checks: **Repository checks**, **Application builds**, and
@@ -222,7 +222,7 @@ On native Linux, concurrent fixture networking can cause a host browser's
 `ERR_NETWORK_CHANGED`. CI isolates Chromium in a pinned Playwright browser-server
 container and connects through `PW_TEST_CONNECT_WS_ENDPOINT` with
 `PW_TEST_CONNECT_EXPOSE_NETWORK=<loopback>`. Follow the
-[isolated-browser procedure](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/development.md#build-and-verify) when reproducing
+[isolated-browser procedure](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/development.md#build-and-verify) when reproducing
 that setup; keep the server version equal to the locked Playwright version.
 
 Use fixture-scoped cleanup. Do not run broad Docker pruning or remove development
@@ -231,7 +231,7 @@ screenshots and public issues.
 
 ## Review a Pending Release
 
-The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/.github/workflows/ghcr-prerelease.yml) runs full
+The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/.github/workflows/ghcr-prerelease.yml) runs full
 verification and exports a `verified-image` Actions artifact before its protected
 `release` environment approval. That artifact contains `verified-image.tar.gz`,
 image inspection, build metadata, Compose/deployment records, deployment guidance
@@ -252,4 +252,4 @@ or proves real-host production readiness.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/wiki/contributors/Development-and-Testing.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/wiki/contributors/Development-and-Testing.md)

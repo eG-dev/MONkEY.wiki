@@ -14,7 +14,7 @@ as part of an ordinary contribution.
 
 ## Verification and Build Identity
 
-[CI](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/.github/workflows/ci.yml) runs repository checks and application builds
+[CI](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/.github/workflows/ci.yml) runs repository checks and application builds
 in parallel, then verifies the production image after both succeed. It includes
 locked builds, dependency audits, catalog/type/About-input checks and
 workflow/migration safeguards. PRs use the
@@ -24,15 +24,15 @@ the full suite. Ordinary verification is read-only and does not need publishing
 secrets. Test diagnostics are uploaded as `test-results` with seven-day retention.
 
 The application version comes from
-[web/package.json](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/web/package.json); both version fields in its
-[lockfile](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/web/package-lock.json) must agree. Framework/runtime versions are
+[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/app/web/package.json); both version fields in its
+[lockfile](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/app/web/package-lock.json) must agree. Framework/runtime versions are
 separate identities. Use the exact toolchain and container pins maintained in the
 repository, not floating `latest` or `lts` selectors.
 
 For local image builds, use the maintained wrapper:
 
 ```sh
-npm --prefix web run build:image
+npm --prefix app/web run build:image
 ```
 
 It prepares build metadata and local license/notice assets before building
@@ -46,9 +46,9 @@ License/notice and source-delivery review remain independent gates. Changed
 shipped packages, assets, native components, runtimes or operating-system inputs
 require applicable review. The curated About list, dependency graph and a passing
 audit do not establish complete distribution rights. Follow the
-[notice maintenance guide](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/notices/README.md),
-[build identity decision](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/ADR/ADR-0019-build-identity-and-about-assets.md) and
-[notice decision](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/ADR/ADR-0020-shipped-component-inventory.md). Release builds
+[notice maintenance guide](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/notices/README.md),
+[build identity decision](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/ADR/ADR-0019-build-identity-and-about-assets.md) and
+[notice decision](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/ADR/ADR-0020-shipped-component-inventory.md). Release builds
 enforce reviewed status and input consistency; do not edit approval fields merely
 to make a build pass.
 
@@ -74,7 +74,7 @@ Update the single version source and lockfile without creating an automatic tag.
 For example, **only if this version is unused**:
 
 ```sh
-npm --prefix web version 0.1.0-beta.3 --no-git-tag-version --ignore-scripts
+npm --prefix app/web version 0.1.0-beta.3 --no-git-tag-version --ignore-scripts
 ```
 
 Review the version diff, commit it, push it to `main` and confirm verification of
@@ -93,7 +93,7 @@ older lines, not an alternative to the current workflow's `main` ancestry check.
 
 ## Review Before Approval
 
-The [GHCR Pre-release workflow](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/.github/workflows/ghcr-prerelease.yml) runs
+The [GHCR Pre-release workflow](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/.github/workflows/ghcr-prerelease.yml) runs
 in this order:
 
 1. Validate the protected prerelease tag, package version, selected revision and
@@ -185,14 +185,14 @@ explicitly owner-authorized operation only after confirming that no versioned
 image, public release or distributed release assets exist. Reconcile stale draft
 assets/metadata, retain run history and repeat verification using the approved
 tag-protection mechanism; never weaken the ruleset. Follow the exact conditions
-in [GitHub delivery](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/ADR/ADR-0006-github-delivery.md#release-identity-and-maintenance).
+in [GitHub delivery](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/ADR/ADR-0006-github-delivery.md#release-identity-and-maintenance).
 
 After beta publication, verify the digest-pinned bundle on the intended HTTPS
 host, including storage, restarts, jobs and a complete backup/restore rehearsal.
 Successful publishing and anonymous pulls do not prove production acceptance.
 Remaining acceptance work belongs in the
-[finish-line plan](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/plans/migration/README.md), not in release-success claims.
+[finish-line plan](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/plans/migration/README.md), not in release-success claims.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/maintainers/Builds-and-Releases.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/db5e88ecdf66db382ef399dc532dfa6b02af83f4/docs/wiki/maintainers/Builds-and-Releases.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/maintainers/Builds-and-Releases.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/a31a41846117a5a9c14b034227f0ae3b00026597/docs/wiki/maintainers/Builds-and-Releases.md)
