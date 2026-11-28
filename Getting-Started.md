@@ -11,10 +11,8 @@ records. Start with synthetic data while the application is in pre-release.
 * Persistent private local-disk storage for the database, images and authentication keys.
 * `curl`, `sha256sum` and `tar` for the POSIX-shell download commands below.
 
-For an experimental private cloud workspace, see
-[Codespaces Image Testing](https://github.com/eG-dev/MONkEY/wiki/Codespaces-Image-Testing). Its hosted forwarding
-and sign-in checks remain open. The current
-[technical guide](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/development.md#docker-compose-configuration) describes host
+The current
+[technical guide](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/development.md#docker-compose-configuration) describes host
 networking, mounts and an existing Traefik reverse proxy.
 
 ## Download a Release
@@ -36,6 +34,8 @@ tar -xzf deployment.tar.gz
 Stop if a download or checksum fails. Checksums detect corruption or inconsistent
 downloads; they are not a separate cryptographic signature. Keep the bundle and
 build records together. The bundled Compose file already pins the image by digest.
+The [release deployment quick reference](https://github.com/eG-dev/MONkEY/wiki/Release-Deployment) is also included
+in the bundle with links to the matching source revision.
 
 ## Configure the Instance
 
@@ -67,8 +67,8 @@ name and data volume: changing `name` can select empty storage instead of upgrad
 the existing instance. Preserve your settings when adopting a new release bundle;
 do not blindly overwrite your configured Compose file.
 
-Arrange HTTPS termination and Docker networking using the bundled `DEPLOYMENT.md`
-and the [reverse-proxy guide](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/development.md#host-https-reverse-proxy).
+Arrange HTTPS termination and Docker networking using the
+[reverse-proxy guide](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/development.md#host-https-reverse-proxy).
 Trust only the actual proxy addresses when forwarded headers are needed. Do not
 disable Secure cookies or trust every network to make authentication work.
 
@@ -94,7 +94,7 @@ user administration; Members can read assigned active accounts but cannot perfor
 
 For an existing Manager who cannot sign in, use `recover-manager` instead of
 trying to bootstrap another first Manager. See the
-[Manager recovery procedure](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/README.md#first-manager-and-password-reset).
+[Manager recovery procedure](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/README.md#first-manager-and-password-reset).
 
 ## Stop, Restart and Preserve Data
 
@@ -110,9 +110,9 @@ not a recovery method.
 Before an upgrade, stop the application and back up the complete data volume and
 private configuration. Financial JSON exports are useful but exclude users,
 credentials, keys and images; they are not full-installation backups. Follow the
-[financial recovery guide](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/development.md#portable-financial-recovery) and
+[financial recovery guide](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/development.md#portable-financial-recovery) and
 the release's upgrade instructions. Reverting an image does not undo migrations.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/511eb27f77bffd6077f1a3a760e5ca945767d6c8/docs/wiki/Getting-Started.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/9999e7f0cdf71987e58017161462ec6637691b6e/docs/wiki/operators/Getting-Started.md)
