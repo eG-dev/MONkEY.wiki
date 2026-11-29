@@ -94,7 +94,7 @@ off Secure cookies, bypass certificate checks or weaken origin/CSRF validation.
 Check that the proxy forwards to the web service's container port `8080` using the
 deployment's actual network. A containerized proxy's `127.0.0.1` is its own
 container, not the application or Docker host. The host-loopback proxy example in
-the [technical guide](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/development.md#host-https-reverse-proxy) is specifically
+the [configuration guide](https://github.com/eG-dev/MONkEY/wiki/Configuration#https-and-proxy-trust) is specifically
 for a proxy on the same host.
 
 Trust forwarded headers only from the proxy IP addresses or CIDRs actually seen
@@ -192,9 +192,9 @@ route, sign-in or one operation. Include only a short redacted log excerpt and
 use synthetic records for screenshots and reproduction.
 
 Report through [GitHub Issues](https://github.com/eG-dev/MONkEY/issues) following
-the [contribution guide](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/CONTRIBUTING.md). Do not publish credentials or
+the [contribution guide](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/CONTRIBUTING.md). Do not publish credentials or
 private financial data to make a report easier to reproduce.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/wiki/operators/Troubleshooting.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/wiki/operators/Troubleshooting.md)

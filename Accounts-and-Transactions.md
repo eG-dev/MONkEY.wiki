@@ -162,11 +162,11 @@ setting on an instance with recorded money.
 
 For deployment or access errors, use [Troubleshooting](https://github.com/eG-dev/MONkEY/wiki/Troubleshooting). The
 authoritative technical rules are recorded in the
-[account](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/ADR/ADR-0009-shared-accounts.md),
-[money and history](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md),
-[currency](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/ADR/ADR-0011-currency-display-unit.md) and
-[image](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/ADR/ADR-0014-private-account-images.md) decisions.
+[account](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/ADR/ADR-0009-shared-accounts.md),
+[money and history](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md),
+[currency](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/ADR/ADR-0011-currency-display-unit.md) and
+[image](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/ADR/ADR-0014-private-account-images.md) decisions.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Accounts-and-Transactions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/wiki/users/Accounts-and-Transactions.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Accounts-and-Transactions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/wiki/users/Accounts-and-Transactions.md)

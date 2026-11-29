@@ -43,7 +43,7 @@ without gaining financial-write permissions.
 
 Currency is an instance-wide display unit. Changing EUR to USD relabels values;
 it never performs conversion or silently rewrites financial history. Follow the
-[currency decision](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/ADR/ADR-0011-currency-display-unit.md).
+[currency decision](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/ADR/ADR-0011-currency-display-unit.md).
 
 Timestamps remain UTC. Allowance periods and the daily export slot use `TZ`,
 independently of browser timezone. The backend reads `TZ` explicitly; changing
@@ -55,7 +55,7 @@ Retention uses UTC calendar months, independently of `TZ`. Cleanup runs at start
 and daily, preserving balances, openings, audit and durable financial safety
 records. Increasing retention cannot recover deleted transaction details. Set it
 to `0` before starting a restored database if automatic pruning must stay disabled.
-See the [retention decision](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
+See the [retention decision](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
 
 ## Storage and Permissions
 
@@ -79,6 +79,29 @@ Do not disable Secure cookies based on the public URL, trust arbitrary forwarded
 headers, or expose the full server environment to the browser. Passwords, bootstrap
 credentials and signing keys do not belong in ordinary environment variables.
 
+For a reverse proxy on the same host, this Nginx example forwards to a
+host-published loopback port. Supply your own DNS and TLS certificate:
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name monkey.home.example;
+    client_max_body_size 3m;
+    ssl_certificate /etc/nginx/tls/monkey.fullchain.pem;
+    ssl_certificate_key /etc/nginx/tls/monkey.key;
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+}
+```
+
+Set `MONKEY_PUBLIC_URL` to the matching HTTPS origin. A proxy in a separate
+container needs appropriate networking: its `127.0.0.1` is not the host. Trust
+only the actual proxy IP or CIDR seen by the application, if needed.
+
 ## Optional Financial Exports
 
 Mount a separate private export directory outside the main data root. The paths
@@ -92,8 +115,8 @@ does not by itself create another export.
 
 Financial exports omit Identity users, passwords, authentication keys and images.
 Copy them off-host, but also maintain full-volume backups. See the
-[export and import procedures](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/development.md#portable-financial-recovery).
+[export and import procedures](https://github.com/eG-dev/MONkEY/wiki/Backup-Restore-and-Upgrades#enable-financial-snapshots).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7653fe7f73d5c1f842311b3a14a26f556208cf41/docs/wiki/operators/Configuration.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/wiki/operators/Configuration.md)
