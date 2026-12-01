@@ -43,7 +43,7 @@ without gaining financial-write permissions.
 
 Currency is an instance-wide display unit. Changing EUR to USD relabels values;
 it never performs conversion or silently rewrites financial history. Follow the
-[currency decision](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/ADR/ADR-0011-currency-display-unit.md).
+[currency decision](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/ADR/ADR-0011-currency-display-unit.md).
 
 Timestamps remain UTC. Allowance periods and the daily export slot use `TZ`,
 independently of browser timezone. The backend reads `TZ` explicitly; changing
@@ -55,7 +55,7 @@ Retention uses UTC calendar months, independently of `TZ`. Cleanup runs at start
 and daily, preserving balances, openings, audit and durable financial safety
 records. Increasing retention cannot recover deleted transaction details. Set it
 to `0` before starting a restored database if automatic pruning must stay disabled.
-See the [retention decision](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
+See the [retention decision](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
 
 ## Storage and Permissions
 
@@ -119,4 +119,4 @@ Copy them off-host, but also maintain full-volume backups. See the
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7580ce670d765bdda75c54488bd79c826b2ac09e/docs/wiki/operators/Configuration.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/wiki/operators/Configuration.md)
