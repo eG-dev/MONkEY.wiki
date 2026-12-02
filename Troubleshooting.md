@@ -148,14 +148,14 @@ JSON import intentionally restores accounts with default images and does not
 restore login users or authentication keys. Missing image files also use the
 account's fallback display; compare what your recovery source actually includes.
 
-Linux bind mounts must be private and writable by UID/GID `10001:10001`, with
-owner-only data-directory permissions such as `0700`. Correct only the intended
-mount's ownership and permissions. Do not run the application as root or grant
+Linux bind mounts must be writable by UID/GID `10001:10001` and should have
+owner-only permissions such as `0700`; group or other access only logs a startup
+warning. Correct only the intended mount's ownership and permissions. Do not run the application as root or grant
 world access. Use local disk and a single application instance per data root.
 
 ## Financial Exports or Import Fail
 
-Exports require an explicitly enabled, pre-created private directory outside the
+Exports require an explicitly enabled directory outside the
 main data root. Data and export paths must not overlap or use symbolic links.
 Confirm the export override is included on your Compose commands; the base
 configuration alone leaves exports disabled. Check directory ownership, write
@@ -192,9 +192,9 @@ route, sign-in or one operation. Include only a short redacted log excerpt and
 use synthetic records for screenshots and reproduction.
 
 Report through [GitHub Issues](https://github.com/eG-dev/MONkEY/issues) following
-the [contribution guide](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/CONTRIBUTING.md). Do not publish credentials or
+the [contribution guide](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/CONTRIBUTING.md). Do not publish credentials or
 private financial data to make a report easier to reproduce.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/wiki/operators/Troubleshooting.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/wiki/operators/Troubleshooting.md)

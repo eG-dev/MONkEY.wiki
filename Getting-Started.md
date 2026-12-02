@@ -12,7 +12,7 @@ records. Start with synthetic data while the application is in pre-release.
 * `curl`, `sha256sum` and `tar` for the POSIX-shell download commands below.
 
 The [configuration guide](https://github.com/eG-dev/MONkEY/wiki/Configuration) describes host networking, mounts
-and HTTPS proxy trust. The [repository README](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/README.md#run-with-docker)
+and HTTPS proxy trust. The [repository README](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/README.md#run-with-docker)
 includes an existing Traefik example.
 
 ## Download a Release
@@ -103,7 +103,7 @@ starting the restored instance.
 
 For an existing Manager who cannot sign in, use `recover-manager` instead of
 trying to bootstrap another first Manager. See the
-[Manager recovery procedure](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/README.md#first-manager-and-password-reset).
+[Manager recovery procedure](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/README.md#first-manager-and-password-reset).
 
 ## Stop, Restart and Preserve Data
 
@@ -124,4 +124,4 @@ the release's upgrade instructions. Reverting an image does not undo migrations.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/wiki/operators/Getting-Started.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/wiki/operators/Getting-Started.md)

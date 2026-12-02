@@ -68,7 +68,7 @@ into separate disposable storage.
    complete data backup and its matching configuration, not a mixture of files
    from different backup times. Keep the original image digest available.
 3. Restore private permissions and application UID/GID `10001:10001` ownership.
-   On Linux, private data directories require owner-only access. Do not work
+   On Linux, keep data directories owner-only (`0700`). Do not work
    around permission failures by running the application as root.
 4. Select an image compatible with the restored schema. Confirm the target
    mount, Compose identity, public HTTPS origin, currency, business `TZ` and
@@ -91,13 +91,13 @@ the same data root.
 
 ## Enable Financial Snapshots
 
-Exports are disabled unless `MONKEY_EXPORT_PATH` is set. Pre-create a private
-host directory writable by UID/GID `10001:10001`, with Linux permissions `0700`.
-Completed snapshots use `0600`. Do not commit snapshots to the repository.
+Exports are disabled unless `MONKEY_EXPORT_PATH` is set. Docker initializes a
+named volume with the correct owner, so no `chown` or `chmod` is needed. Completed
+snapshots use `0600`. Do not commit snapshots to the repository.
 
-Add the following settings and mount to your existing `app` service, preserving
-its other environment entries and volumes. This is a partial edit, not a complete
-Compose file; replace the example host path deliberately:
+Add the following settings, mount and volume to your existing `app` service and
+top-level `volumes`, preserving other entries. This is a partial edit, not a
+complete Compose file:
 
 ```yaml
 services:
@@ -106,16 +106,17 @@ services:
       MONKEY_EXPORT_PATH: /exports
       MONKEY_EXPORT_KEEP_COUNT: "30"
     volumes:
-      - type: bind
-        source: /srv/pocket-monkey/exports
-        target: /exports
-        bind:
-          create_host_path: false
+      - monkey-exports:/exports
+volumes:
+  monkey-exports:
 ```
+
+To write to a host directory instead, replace the mount with a bind mount whose
+directory is writable by UID/GID `10001:10001` (`0700` recommended).
 
 Recreate the application with `docker compose -f compose.yaml up -d --no-build`.
 The export directory must be outside `MONKEY_DATA_PATH`. With a repository
-deployment, the checked-in [export override](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/deploy/compose.exports.yaml)
+deployment, the checked-in [export override](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/deploy/compose.exports.yaml)
 provides these settings instead; use it together with the base Compose file.
 
 An initial snapshot is created on first enabled startup. Subsequent checks run at
@@ -230,9 +231,9 @@ does not create a new first Manager. Enter credentials directly into the termina
 never into chat or command arguments. Host access is privileged operator access;
 there is no email recovery.
 
-See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/ADR/ADR-0021-portable-financial-recovery.md)
+See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/ADR/ADR-0021-portable-financial-recovery.md)
 for format and safety details.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/wiki/operators/Backup-Restore-and-Upgrades.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/wiki/operators/Backup-Restore-and-Upgrades.md)

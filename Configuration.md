@@ -43,7 +43,7 @@ without gaining financial-write permissions.
 
 Currency is an instance-wide display unit. Changing EUR to USD relabels values;
 it never performs conversion or silently rewrites financial history. Follow the
-[currency decision](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/ADR/ADR-0011-currency-display-unit.md).
+[currency decision](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/ADR/ADR-0011-currency-display-unit.md).
 
 Timestamps remain UTC. Allowance periods and the daily export slot use `TZ`,
 independently of browser timezone. The backend reads `TZ` explicitly; changing
@@ -55,7 +55,7 @@ Retention uses UTC calendar months, independently of `TZ`. Cleanup runs at start
 and daily, preserving balances, openings, audit and durable financial safety
 records. Increasing retention cannot recover deleted transaction details. Set it
 to `0` before starting a restored database if automatic pruning must stay disabled.
-See the [retention decision](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
+See the [retention decision](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
 
 ## Storage and Permissions
 
@@ -63,8 +63,9 @@ Persist the entire data root on private local disk. It contains `monkey.db`,
 `images/` and `keys/`; do not back up only the database and assume the installation
 is recoverable. SQLite is single-instance storage, not a shared multi-replica database.
 
-The production process uses UID/GID `10001`. Bind-mounted directories must be
-private and writable by that identity. An invalid or unwritable path must fail
+The production process uses UID/GID `10001`. Named volumes need no preparation.
+Bind-mounted directories must be writable by that identity and should be private
+(`0700`); broader permissions only log a startup warning. An invalid or unwritable path must fail
 startup rather than fall back to ephemeral container storage. A host mount such
 as `/srv/monkey:/data` does not require changing `MONKEY_DATA_PATH`.
 
@@ -104,9 +105,10 @@ only the actual proxy IP or CIDR seen by the application, if needed.
 
 ## Optional Financial Exports
 
-Mount a separate private export directory outside the main data root. The paths
-must not overlap or use symbolic links. Pre-create a Linux bind mount with owner
-UID/GID `10001` and owner-only permissions, such as `0700`.
+Mount a separate export directory outside the main data root; the export override
+uses a named volume. The paths must not overlap or use symbolic links. A Linux bind
+mount instead must be writable by UID/GID `10001`; owner-only permissions such as
+`0700` are recommended, not enforced.
 
 When enabled, exports check on startup and daily at 01:00 business time, writing
 only changed financial data. Retention counts completed snapshots, not their age.
@@ -119,4 +121,4 @@ Copy them off-host, but also maintain full-volume backups. See the
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/02f6a357e98a5090b16d5b44b3818284d37fda1f/docs/wiki/operators/Configuration.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/wiki/operators/Configuration.md)
