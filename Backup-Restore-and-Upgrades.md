@@ -116,7 +116,7 @@ directory is writable by UID/GID `10001:10001` (`0700` recommended).
 
 Recreate the application with `docker compose -f compose.yaml up -d --no-build`.
 The export directory must be outside `MONKEY_DATA_PATH`. With a repository
-deployment, the checked-in [export override](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/deploy/compose.exports.yaml)
+deployment, the checked-in [export override](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/deploy/compose.exports.yaml)
 provides these settings instead; use it together with the base Compose file.
 
 An initial snapshot is created on first enabled startup. Subsequent checks run at
@@ -231,9 +231,9 @@ does not create a new first Manager. Enter credentials directly into the termina
 never into chat or command arguments. Host access is privileged operator access;
 there is no email recovery.
 
-See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/ADR/ADR-0021-portable-financial-recovery.md)
+See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/docs/ADR/ADR-0021-portable-financial-recovery.md)
 for format and safety details.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/7212c3f998199e8eb5e609e72e0ac66431560e7e/docs/wiki/operators/Backup-Restore-and-Upgrades.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/docs/wiki/operators/Backup-Restore-and-Upgrades.md)
