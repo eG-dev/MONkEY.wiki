@@ -108,9 +108,10 @@ persists; do not replay captured credentials or remove the antiforgery check.
 
 ## Access Is Locked or a Password Must Change
 
-There is no public registration, default password or email recovery. Bootstrap
-creates the first Manager only while the installation has no users. A restored
-complete installation already contains its users; financial-only recovery does not.
+There is no public registration, default password or email recovery.
+First-Manager setup creates the first Manager only while the installation has no
+users. A restored complete installation already contains its users;
+financial-only recovery does not.
 Restrict access before starting an empty instance because any reachable visitor
 can create the first Manager. If setup reports temporary storage contention,
 retry; if it reports that setup is complete, sign in instead. Setup has its own
@@ -192,9 +193,9 @@ route, sign-in or one operation. Include only a short redacted log excerpt and
 use synthetic records for screenshots and reproduction.
 
 Report through [GitHub Issues](https://github.com/eG-dev/MONkEY/issues) following
-the [contribution guide](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/CONTRIBUTING.md). Do not publish credentials or
+the [contribution guide](https://github.com/eG-dev/MONkEY/blob/53d48ad1a39601f4aca80dd275118d06e58711f7/CONTRIBUTING.md). Do not publish credentials or
 private financial data to make a report easier to reproduce.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/docs/wiki/operators/Troubleshooting.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/53d48ad1a39601f4aca80dd275118d06e58711f7/docs/wiki/operators/Troubleshooting.md)

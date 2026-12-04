@@ -1,1 +1,1 @@
-English documentation from [source 0002134](https://github.com/eG-dev/MONkEY/tree/0002134072668fdff06de72b8be62eb46261b5c7). Use matching release assets for version-specific deployment.
+English documentation from [source 53d48ad](https://github.com/eG-dev/MONkEY/tree/53d48ad1a39601f4aca80dd275118d06e58711f7). Use matching release assets for version-specific deployment.

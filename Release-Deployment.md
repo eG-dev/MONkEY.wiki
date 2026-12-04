@@ -18,12 +18,8 @@ docker compose -f compose.yaml pull
 docker compose -f compose.yaml up -d --no-build
 ```
 
-On releases that support web setup, create the first Manager at the configured
-HTTPS URL and then sign in. Alternatively, or on older releases, use:
-
-```sh
-docker compose -f compose.yaml exec app dotnet /app/backend/PocketMonkey.Host.dll bootstrap-manager
-```
+Open the configured HTTPS URL, create the first Manager in the setup form, and
+then sign in. Keep access restricted until setup is complete.
 
 Before upgrading, stop the instance and back up the complete data volume and
 private configuration. Rehearse restoration separately. An image rollback does
@@ -32,4 +28,4 @@ Financial exports are not full backups. Keep passwords out of Compose.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Release-Deployment.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/docs/wiki/operators/Release-Deployment.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Release-Deployment.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/53d48ad1a39601f4aca80dd275118d06e58711f7/docs/wiki/operators/Release-Deployment.md)

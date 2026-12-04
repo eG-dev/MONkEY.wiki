@@ -48,9 +48,9 @@ For HTTPS, cookie or access problems, see [Troubleshooting](https://github.com/e
 
 ## Create a User
 
-The first Manager is created by the operator during
-[Getting Started](https://github.com/eG-dev/MONkEY/wiki/Getting-Started). After that, a Manager can create users in
-the application:
+The first Manager is created through the browser during
+[Getting Started](https://github.com/eG-dev/MONkEY/wiki/Getting-Started). After that, a Manager can
+create users in the application:
 
 1. Open user administration and choose the create-user action.
 2. Enter a username and display name. Both are required, trimmed and limited to
@@ -104,9 +104,10 @@ There is no emailed reset link or public recovery bypass.
 
 Operator recovery is different from in-app administration. It targets an existing
 Manager, resets their password, clears lockout, reactivates them and requires a
-password change. Bootstrap is only for an installation with no users; it is not
-a way to add another Manager to an existing installation. Host access is a
-privileged operator capability, not something the Manager role itself grants.
+password change. First-Manager setup is available only for an installation with
+no users; it is not a way to add another Manager to an existing installation.
+Host access is a privileged operator capability, not something the Manager role
+itself grants.
 
 Follow the linked interactive procedure against the intended persistent data
 directory. Enter passwords directly at its hidden terminal prompts, never as
@@ -141,9 +142,9 @@ and business timezone separately through [Configuration](https://github.com/eG-d
 See [Accounts and Transactions](https://github.com/eG-dev/MONkEY/wiki/Accounts-and-Transactions) and
 [Monthly Allowances](https://github.com/eG-dev/MONkEY/wiki/Monthly-Allowances) for the financial workflows. The
 authoritative access rules are recorded in
-[shared-instance access](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/docs/ADR/ADR-0003-shared-instance-access.md) and
-[local authentication](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/docs/ADR/ADR-0008-local-authentication.md).
+[shared-instance access](https://github.com/eG-dev/MONkEY/blob/53d48ad1a39601f4aca80dd275118d06e58711f7/docs/ADR/ADR-0003-shared-instance-access.md) and
+[local authentication](https://github.com/eG-dev/MONkEY/blob/53d48ad1a39601f4aca80dd275118d06e58711f7/docs/ADR/ADR-0008-local-authentication.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/0002134072668fdff06de72b8be62eb46261b5c7/docs/wiki/users/Users-and-Access.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/53d48ad1a39601f4aca80dd275118d06e58711f7/docs/wiki/users/Users-and-Access.md)
