@@ -194,9 +194,9 @@ route, sign-in or one operation. Include only a short redacted log excerpt and
 use synthetic records for screenshots and reproduction.
 
 Report through [GitHub Issues](https://github.com/eG-dev/MONkEY/issues) following
-the [contribution guide](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/CONTRIBUTING.md). Do not publish credentials or
+the [contribution guide](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/CONTRIBUTING.md). Do not publish credentials or
 private financial data to make a report easier to reproduce.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/wiki/operators/Troubleshooting.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/wiki/operators/Troubleshooting.md)

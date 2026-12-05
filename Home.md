@@ -48,15 +48,15 @@ HTTPS is required for production authentication. Use synthetic financial data
 when evaluating a beta, and preserve full backups before upgrades.
 
 The application bundles its runtime assets, translations, license and third-party
-notices locally. See [the project license](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/LICENSE) and
-[third-party notices](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/THIRD-PARTY-NOTICES.txt).
+notices locally. See [the project license](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/LICENSE) and
+[third-party notices](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/THIRD-PARTY-NOTICES.txt).
 
 ## Documentation Scope
 
 These guides describe the maintained deployment contract. For an exact release,
 use that release's digest-pinned deployment bundle and installation instructions.
-Architecture decisions remain in the [repository ADRs](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/ADR/README.md).
+Architecture decisions remain in the [repository ADRs](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/ADR/README.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Home.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/wiki/Home.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Home.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/wiki/Home.md)

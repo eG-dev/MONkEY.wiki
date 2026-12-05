@@ -12,7 +12,7 @@ records. Start with synthetic data while the application is in pre-release.
 * `curl`, `sha256sum` and `tar` for the POSIX-shell download commands below.
 
 The [configuration guide](https://github.com/eG-dev/MONkEY/wiki/Configuration) describes host networking, mounts
-and HTTPS proxy trust. The [repository README](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/README.md#run-with-docker)
+and HTTPS proxy trust. The [repository README](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/README.md#run-with-docker)
 includes an existing Traefik example.
 
 ## Download a Release
@@ -117,4 +117,4 @@ the release's upgrade instructions. Reverting an image does not undo migrations.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/wiki/operators/Getting-Started.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/wiki/operators/Getting-Started.md)

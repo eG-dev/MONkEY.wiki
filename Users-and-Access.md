@@ -19,9 +19,9 @@ access; each user manages their own password and personal preferences.
 
 Accounts are shared resources and can be assigned to multiple Members. Managers
 can read every account; Members can read only assigned active accounts. Existing
-Members start with no assignments after upgrade. The Manager-only assignment API
-is available; an administration UI is still pending prototype approval. Personal
-preferences do not grant permission to change financial data.
+Members start with no assignments after upgrade. Managers can change assignments
+on the account's Members tab; see [Assign Members](https://github.com/eG-dev/MONkEY/wiki/Accounts-and-Transactions#assign-members).
+Personal preferences do not grant permission to change financial data.
 
 The backend enforces permissions, not just the visible controls. A Member cannot
 gain write access by opening a Manager page or sending a request directly.
@@ -72,9 +72,9 @@ before ordinary protected access.
 
 ## Edit Access or Disable a User
 
-In user administration, choose the pencil for the intended user. You can change
-their display name, role and active status. The username is not editable in this
-dialog. Review the intended person and save.
+In user administration, open the actions menu for the intended user and choose
+edit. You can change their display name, role and active status. The username is
+not editable in this dialog. Review the intended person and save.
 
 Saving a user edit revokes that user's existing sessions on their next request,
 including when only the display name changes. Role changes therefore take effect
@@ -92,10 +92,11 @@ protection by editing SQLite.
 
 ## Reset a Forgotten Password
 
-A Manager can use the key action beside another user, confirm the reset and
-privately deliver the newly generated temporary password. Resetting revokes the
-user's existing sessions and requires them to choose a new password at sign-in.
-The temporary password is shown only in the result dialog, not retrievable later.
+A Manager can use the password-reset action in another user's actions menu,
+confirm the reset and privately deliver the newly generated temporary password.
+Resetting revokes the user's existing sessions and requires them to choose a new
+password at sign-in. The temporary password is shown only in the result dialog,
+not retrievable later.
 
 Use your profile's password-change action for your own password when you know it.
 If no Manager can sign in, the operator must use
@@ -142,9 +143,9 @@ and business timezone separately through [Configuration](https://github.com/eG-d
 See [Accounts and Transactions](https://github.com/eG-dev/MONkEY/wiki/Accounts-and-Transactions) and
 [Monthly Allowances](https://github.com/eG-dev/MONkEY/wiki/Monthly-Allowances) for the financial workflows. The
 authoritative access rules are recorded in
-[shared-instance access](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/ADR/ADR-0003-shared-instance-access.md) and
-[local authentication](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/ADR/ADR-0008-local-authentication.md).
+[shared-instance access](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/ADR/ADR-0003-shared-instance-access.md) and
+[local authentication](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/ADR/ADR-0008-local-authentication.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/wiki/users/Users-and-Access.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/wiki/users/Users-and-Access.md)
