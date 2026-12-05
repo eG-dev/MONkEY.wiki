@@ -12,7 +12,7 @@ records. Start with synthetic data while the application is in pre-release.
 * `curl`, `sha256sum` and `tar` for the POSIX-shell download commands below.
 
 The [configuration guide](https://github.com/eG-dev/MONkEY/wiki/Configuration) describes host networking, mounts
-and HTTPS proxy trust. The [repository README](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/README.md#run-with-docker)
+and HTTPS proxy trust. The [repository README](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/README.md#run-with-docker)
 includes an existing Traefik example.
 
 ## Download a Release
@@ -62,10 +62,8 @@ services:
 ```
 
 The snippet is a partial edit, not a complete Compose file. Replace the example
-HTTPS origin with your own. For an existing installation, reuse its exact project
-name and data volume: changing `name` can select empty storage instead of upgrading
-the existing instance. Preserve your settings when adopting a new release bundle;
-do not blindly overwrite your configured Compose file.
+HTTPS origin with your own. Preserve your settings and data mount when adopting
+a new release bundle; do not blindly overwrite your configured Compose file.
 
 Arrange HTTPS termination and Docker networking using the
 [reverse-proxy guide](https://github.com/eG-dev/MONkEY/wiki/Configuration#https-and-proxy-trust).
@@ -107,9 +105,9 @@ docker compose -f compose.yaml stop
 docker compose -f compose.yaml up -d --no-build
 ```
 
-Stopping or replacing the container must retain its data volume. Do not run
-`down --volumes` against data you intend to keep. A new volume is a new instance,
-not a recovery method.
+Stopping or replacing the container must retain its data directory or existing
+named volume. Do not run `down --volumes` against data you intend to keep. A new
+storage location is a new instance, not a recovery method.
 
 Before an upgrade, stop the application and back up the complete data volume and
 private configuration. Financial JSON exports are useful but exclude users,
@@ -119,4 +117,4 @@ the release's upgrade instructions. Reverting an image does not undo migrations.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/wiki/operators/Getting-Started.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Getting-Started.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/wiki/operators/Getting-Started.md)

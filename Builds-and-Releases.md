@@ -11,14 +11,14 @@ matching release bundle. Contributors should use
 
 ## Verification and Build Identity
 
-[CI](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/.github/workflows/ci.yml) owns repository checks, application builds
+[CI](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/.github/workflows/ci.yml) owns repository checks, application builds
 and production-image verification. The E2E scope and branch-protection checks are
 documented in [Development and Testing](https://github.com/eG-dev/MONkEY/wiki/Development-and-Testing#coverage-and-ci-gates).
 Routine local builds and tests do not replace the artifact produced and retained
 by release verification.
 
 The application version comes from
-[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/app/web/package.json); both version fields in its
+[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/app/web/package.json); both version fields in its
 lockfile must match. Use the maintained wrapper for local image checks:
 
 ```sh
@@ -29,7 +29,7 @@ The wrapper prepares build metadata and local notices, builds
 `pocket-monkey:local`, and detects input drift. Release identity must be clean and
 match the selected tag, version, source revision, repository URL and Linux amd64
 image labels. See the [build identity
-decision](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/ADR/ADR-0019-build-identity-and-about-assets.md).
+decision](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/ADR/ADR-0019-build-identity-and-about-assets.md).
 
 ## Prepare a Prerelease
 
@@ -79,7 +79,7 @@ for that branch manually. If tagging succeeds but the prerelease run does not
 start, inspect Actions and manually dispatch the prerelease workflow on the
 existing tag; do not recreate or move the tag.
 
-The [prerelease helper](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/scripts/invoke-prerelease.mjs) remains an
+The [prerelease helper](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/scripts/invoke-prerelease.mjs) remains an
 alternative for local preparation and tagging:
 
 ```sh
@@ -107,7 +107,7 @@ git push origin v0.1.0-beta.3
 
 Use a fresh version; the package/image version omits `v` and the Git tag includes
 it. Do not create routine release branches. Follow
-[GitHub delivery](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/ADR/ADR-0006-github-delivery.md) for maintenance and
+[GitHub delivery](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/ADR/ADR-0006-github-delivery.md) for maintenance and
 immutable-release rules.
 
 ## Distribution Check Before Tagging
@@ -121,13 +121,13 @@ immutable-release rules.
 3. Repeat the check if relevant inputs change. Actions artifacts are downloadable
    before publication approval, so distribution obligations apply before export.
 
-Use the [notice maintenance guide](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/notices/README.md) and
-[notice decision](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/ADR/ADR-0020-shipped-component-inventory.md). A dependency
+Use the [notice maintenance guide](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/notices/README.md) and
+[notice decision](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/ADR/ADR-0020-shipped-component-inventory.md). A dependency
 graph, About overview or successful audit is not a complete rights review.
 
 ## Review Before Approval
 
-The [GHCR prerelease workflow](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/.github/workflows/ghcr-prerelease.yml):
+The [GHCR prerelease workflow](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/.github/workflows/ghcr-prerelease.yml):
 
 1. Validates the protected tag, package version, revision and ancestry from `main`.
 2. Reuses full CI to test and export the actual image as `verified-image`.
@@ -187,7 +187,7 @@ not an SBOM or cryptographic attestation. Operator procedures belong in
   version and full verification.
 * A failed unpublished attempt may move its tag only under the explicit
   owner-authorized exception in [GitHub
-  delivery](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/ADR/ADR-0006-github-delivery.md#release-identity-and-maintenance).
+  delivery](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/ADR/ADR-0006-github-delivery.md#release-identity-and-maintenance).
   Reconcile stale draft metadata, retain run history and keep tag protection.
 
 After publication, rehearse the digest-pinned bundle on the intended HTTPS host,
@@ -196,7 +196,7 @@ successful publish and anonymous pull still do not establish production readines
 
 ## Wiki Publication
 
-[Wiki sources](https://github.com/eG-dev/MONkEY/wiki/Home) and the [navigation manifest](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/wiki/navigation.json) are
+[Wiki sources](https://github.com/eG-dev/MONkEY/wiki/Home) and the [navigation manifest](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/wiki/navigation.json) are
 authoritative in this repository. Preview and validate them with:
 
 ```sh
@@ -213,10 +213,10 @@ git -c core.autocrlf=false clone https://github.com/eG-dev/MONkEY.wiki.git .loca
 ```
 
 Preview output stays under `.local/wiki-preview`. The
-[trusted-main workflow](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/.github/workflows/wiki-publish.yml) validates
+[trusted-main workflow](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/.github/workflows/wiki-publish.yml) validates
 without credentials before a narrowly scoped publication step. Do not broaden its
 credentials to bypass conflicting edits, missing managed files or unsafe paths.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/maintainers/Builds-and-Releases.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/wiki/maintainers/Builds-and-Releases.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/maintainers/Builds-and-Releases.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/wiki/maintainers/Builds-and-Releases.md)

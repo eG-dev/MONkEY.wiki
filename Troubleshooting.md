@@ -136,8 +136,8 @@ to bypass it.
 
 Check the Compose project name, `COMPOSE_PROJECT_NAME`, any `--project-name`
 override and the data mount before creating users or accounts. A changed project
-name can select a fresh named volume. Changing `MONKEY_DATA_PATH` does not move
-existing files or change a Docker mount automatically.
+name can select a fresh named volume. Changing a mount or `MONKEY_DATA_PATH` does
+not move existing files automatically.
 
 Stop unintended instances and identify the original volume. Do not delete either
 volume or copy selected database files between them. Follow
@@ -149,10 +149,11 @@ JSON import intentionally restores accounts with default images and does not
 restore login users or authentication keys. Missing image files also use the
 account's fallback display; compare what your recovery source actually includes.
 
-Linux bind mounts must be writable by UID/GID `10001:10001` and should have
-owner-only permissions such as `0700`; group or other access only logs a startup
-warning. Correct only the intended mount's ownership and permissions. Do not run the application as root or grant
-world access. Use local disk and a single application instance per data root.
+Linux bind mounts must be writable by the configured UID/GID (default
+`10001:10001`) and should have owner-only permissions such as `0700`; group or
+other access only logs a startup warning. Correct only the intended mount's
+ownership and permissions. Do not run the application as root or grant world
+access. Use local disk and a single application instance per data root.
 
 ## Financial Exports or Import Fail
 
@@ -193,9 +194,9 @@ route, sign-in or one operation. Include only a short redacted log excerpt and
 use synthetic records for screenshots and reproduction.
 
 Report through [GitHub Issues](https://github.com/eG-dev/MONkEY/issues) following
-the [contribution guide](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/CONTRIBUTING.md). Do not publish credentials or
+the [contribution guide](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/CONTRIBUTING.md). Do not publish credentials or
 private financial data to make a report easier to reproduce.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/wiki/operators/Troubleshooting.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6e617ff4fefeeec9940fd1b2037f9a314077b57c/docs/wiki/operators/Troubleshooting.md)
