@@ -14,20 +14,20 @@ Compose interpolation; an explicit `environment` entry takes precedence over it.
 
 ## Environment Variables
 
-| Variable                              | Default                | Purpose                                                                                |
-| ------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------- |
-| `MONKEY_PUBLIC_URL`                   | Required in production | Public HTTPS origin used for redirects and origin validation.                          |
-| `TZ`                                  | `UTC`                  | IANA business timezone, for example `Europe/Berlin`, shared by Node and .NET.          |
-| `MONKEY_DATA_PATH`                    | `/data`                | Absolute container path containing persistent application state.                       |
-| `USERMAP_UID`                         | `10001`                | Positive numeric UID for the application and newly created storage directories.        |
-| `USERMAP_GID`                         | `10001`                | Positive numeric GID for the application and newly created storage directories.        |
-| `MONKEY_LOG_LEVEL`                    | `Information`          | Shared application logging level.                                                      |
-| `MONKEY_DEFAULT_LOCALE`               | `de-DE`                | Instance presentation fallback: `de-DE` or `en-US`.                                    |
-| `MONKEY_CURRENCY`                     | `EUR`                  | Display unit: `EUR` or `USD`; changing it does not convert stored values.              |
-| `MONKEY_TRANSACTION_RETENTION_MONTHS` | `24`                   | UTC calendar-month detail retention: `1` through `120`; `0` retains unlimited history. |
-| `MONKEY_EXPORT_PATH`                  | Unset; disabled        | Absolute private export directory outside the main data root.                          |
-| `MONKEY_EXPORT_KEEP_COUNT`            | `30`                   | Financial snapshots to retain: `1` through `365`; `0` retains all snapshots.           |
-| `MONKEY_TRUSTED_PROXIES`              | Empty; trust none      | Explicit proxy IP addresses or CIDRs allowed to supply forwarded headers.              |
+| Variable                              | Default                | Purpose                                                                                               |
+| ------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
+| `MONKEY_PUBLIC_URL`                   | Required in production | Public HTTPS origin used for redirects and origin validation.                                         |
+| `TZ`                                  | `UTC`                  | IANA business timezone, for example `Europe/Berlin`, shared by Node and .NET.                         |
+| `MONKEY_DATA_PATH`                    | `/data`                | Absolute container path containing persistent application state.                                      |
+| `USERMAP_UID`                         | `10001`                | Positive decimal UID without leading zeros for the application and newly created storage directories. |
+| `USERMAP_GID`                         | `10001`                | Positive decimal GID without leading zeros for the application and newly created storage directories. |
+| `MONKEY_LOG_LEVEL`                    | `Information`          | Shared application logging level.                                                                     |
+| `MONKEY_DEFAULT_LOCALE`               | `de-DE`                | Instance presentation fallback: `de-DE` or `en-US`.                                                   |
+| `MONKEY_CURRENCY`                     | `EUR`                  | Display unit: `EUR` or `USD`; changing it does not convert stored values.                             |
+| `MONKEY_TRANSACTION_RETENTION_MONTHS` | `24`                   | UTC calendar-month detail retention: `1` through `120`; `0` retains unlimited history.                |
+| `MONKEY_EXPORT_PATH`                  | Unset; disabled        | Absolute private export directory outside the main data root.                                         |
+| `MONKEY_EXPORT_KEEP_COUNT`            | `30`                   | Financial snapshots to retain: `1` through `365`; `0` retains all snapshots.                          |
+| `MONKEY_TRUSTED_PROXIES`              | Empty; trust none      | Explicit proxy IP addresses or CIDRs allowed to supply forwarded headers.                             |
 
 The default Compose bind mount uses `./storage` relative to the base Compose
 file. Change its source under the app service to the desired host path.
@@ -43,7 +43,7 @@ without gaining financial-write permissions.
 
 Currency is an instance-wide display unit. Changing EUR to USD relabels values;
 it never performs conversion or silently rewrites financial history. Follow the
-[currency decision](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/ADR/ADR-0011-currency-display-unit.md).
+[currency decision](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/docs/ADR/ADR-0011-currency-display-unit.md).
 
 Timestamps remain UTC. Allowance periods and the daily export slot use `TZ`,
 independently of browser timezone. The backend reads `TZ` explicitly; changing
@@ -55,7 +55,7 @@ Retention uses UTC calendar months, independently of `TZ`. Cleanup runs at start
 and daily, preserving balances, openings, audit and durable financial safety
 records. Increasing retention cannot recover deleted transaction details. Set it
 to `0` before starting a restored database if automatic pruning must stay disabled.
-See the [retention decision](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
+See the [retention decision](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
 
 ## Storage and Permissions
 
@@ -70,11 +70,11 @@ enabled, `exports` directories as UID/GID `USERMAP_UID:USERMAP_GID` with `0700`
 permissions, then drops all capabilities before starting application processes
 as that identity. Both settings default to `10001`; set them in the Compose
 environment to match an existing host bind mount when needed. Values must be
-positive numeric IDs. Existing directories and their contents are not changed;
-existing paths must already be writable and accessible by the configured
-identity. The entrypoint rejects symbolic links. Rootless Docker, user-namespace
-mappings and restrictive filesystems may require host preparation; do not make
-storage world-writable to bypass an error.
+positive decimal IDs without leading zeros. Existing directories and their
+contents are not changed; existing paths must already be writable and accessible
+by the configured identity. The entrypoint rejects symbolic links. Rootless
+Docker, user-namespace mappings and restrictive filesystems may require host
+preparation; do not make storage world-writable to bypass an error.
 
 The Compose service runs the entrypoint as root only for this initialization.
 For interactive operator commands, specify `--user` with the configured
@@ -138,4 +138,4 @@ Copy them off-host, but also maintain full-volume backups. See the
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/560da8fb295a40821be27fd4f56760dacc5524b9/docs/wiki/operators/Configuration.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/docs/wiki/operators/Configuration.md)
