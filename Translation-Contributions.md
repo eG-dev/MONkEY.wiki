@@ -10,11 +10,11 @@ repository root.
 
 ## Edit the Catalogs
 
-* [English catalogs](https://github.com/eG-dev/MONkEY/blob/03c97b53751901a32eb4a818c3f8c669ed26ade3/app/web/public/i18n/en/shell.json) are the source
+* [English catalogs](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/app/web/public/i18n/en/shell.json) are the source
   and missing-key fallback.
-* [German catalogs](https://github.com/eG-dev/MONkEY/blob/03c97b53751901a32eb4a818c3f8c669ed26ade3/app/web/public/i18n/de/shell.json) must remain
+* [German catalogs](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/app/web/public/i18n/de/shell.json) must remain
   complete; fallback is not a delivered translation.
-* The [language registry](https://github.com/eG-dev/MONkEY/blob/03c97b53751901a32eb4a818c3f8c669ed26ade3/app/web/src/app/i18n/languages.ts) connects
+* The [language registry](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/app/web/src/app/i18n/languages.ts) connects
   language IDs, locales, catalogs, text direction and UI-library resources.
 
 Keep the same nested keys and structure in every language. Edit `shell.json`, not
@@ -83,10 +83,10 @@ or business periods. English uses `en-US`, German uses `de-DE`; German remains t
 instance default, independently of the English missing-key fallback.
 
 See [Configuration](https://github.com/eG-dev/MONkEY/wiki/Configuration) and the
-[language and timezone decision](https://github.com/eG-dev/MONkEY/blob/03c97b53751901a32eb4a818c3f8c669ed26ade3/docs/ADR/ADR-0004-language-and-timezone.md).
+[language and timezone decision](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/ADR/ADR-0004-language-and-timezone.md).
 Describe the wording or support change, checks run, layout review and remaining
 limitations in the pull request.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Translation-Contributions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/03c97b53751901a32eb4a818c3f8c669ed26ade3/docs/wiki/contributors/Translation-Contributions.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Translation-Contributions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/ca417d423ef1e1c928bf57eb54dc3f0ee9a813a1/docs/wiki/contributors/Translation-Contributions.md)
