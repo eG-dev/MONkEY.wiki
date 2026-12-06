@@ -38,25 +38,24 @@ Install and look after a POCKET MONkEY instance:
 
 ## Scope and Limits
 
-The published pre-releases are for acceptance testing, not a production-readiness
-claim. The supported image platform is Linux amd64, with one application instance
+The supported image platform is Linux amd64, with one application instance
 and SQLite on local disk. Do not run multiple application replicas against the
 same data directory.
 
 There is no public registration, email recovery, tenancy or Azure data import.
-HTTPS is required for production authentication. Use synthetic financial data
-when evaluating a beta, and preserve full backups before upgrades.
+HTTPS is required for production authentication. Preserve full backups before
+upgrades.
 
 The application bundles its runtime assets, translations, license and third-party
-notices locally. See [the project license](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/LICENSE) and
-[third-party notices](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/THIRD-PARTY-NOTICES.txt).
+notices locally. See [the project license](https://github.com/eG-dev/MONkEY/blob/5ca25b4755eb026041a7fcf4ffe9ea7b6e01bb77/LICENSE) and
+[third-party notices](https://github.com/eG-dev/MONkEY/blob/5ca25b4755eb026041a7fcf4ffe9ea7b6e01bb77/THIRD-PARTY-NOTICES.txt).
 
 ## Documentation Scope
 
 These guides describe the maintained deployment contract. For an exact release,
 use that release's digest-pinned deployment bundle and installation instructions.
-Architecture decisions remain in the [repository ADRs](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/docs/ADR/README.md).
+Architecture decisions remain in the [repository ADRs](https://github.com/eG-dev/MONkEY/blob/5ca25b4755eb026041a7fcf4ffe9ea7b6e01bb77/docs/ADR/README.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Home.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/docs/wiki/Home.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/Home.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/5ca25b4755eb026041a7fcf4ffe9ea7b6e01bb77/docs/wiki/Home.md)

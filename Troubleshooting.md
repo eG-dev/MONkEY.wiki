@@ -1,9 +1,8 @@
 # Troubleshooting
 
 Start with the intended deployment, its logs and readiness status. Preserve data
-before changing storage or attempting recovery. Pre-releases still require
-host-specific acceptance; a healthy container does not certify the reverse proxy,
-backups or every application workflow.
+before changing storage or attempting recovery. A healthy container does not certify the reverse proxy, backups or
+every application workflow.
 
 ## Collect the Basics
 
@@ -194,9 +193,9 @@ route, sign-in or one operation. Include only a short redacted log excerpt and
 use synthetic records for screenshots and reproduction.
 
 Report through [GitHub Issues](https://github.com/eG-dev/MONkEY/issues) following
-the [contribution guide](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/CONTRIBUTING.md). Do not publish credentials or
+the [contribution guide](https://github.com/eG-dev/MONkEY/blob/5ca25b4755eb026041a7fcf4ffe9ea7b6e01bb77/CONTRIBUTING.md). Do not publish credentials or
 private financial data to make a report easier to reproduce.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/6a4e41d1096537201c5e4990893026bf07c148d1/docs/wiki/operators/Troubleshooting.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Troubleshooting.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/5ca25b4755eb026041a7fcf4ffe9ea7b6e01bb77/docs/wiki/operators/Troubleshooting.md)
