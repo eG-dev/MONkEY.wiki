@@ -8,10 +8,10 @@ guide describes the supported procedure, not a completed host rehearsal.
 
 ## Choose the Recovery Source
 
-| Recovery source                                                      | Includes                                                                                                                                                 | Does not provide                                                                                                  |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Complete stopped-instance data backup, plus deployment configuration | Database and its accompanying SQLite files, account images, users, password records and authentication keys                                              | Writes made after the backup, or an automatic database downgrade                                                  |
-| Financial JSON snapshot                                              | Accounts, exact stored balances, retained ledger details, historical attribution, allowance revisions/executions and permanent retry/maintenance records | Login users, passwords, sessions, authentication keys, images, later writes or already-pruned transaction details |
+| Recovery source                                                      | Includes                                                                                                                                                                | Does not provide                                                                                                  |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Complete stopped-instance data backup, plus deployment configuration | Database and its accompanying SQLite files, account images, users, password records and authentication keys                                                             | Writes made after the backup, or an automatic database downgrade                                                  |
+| Financial JSON snapshot                                              | Accounts, exact stored balances, retained ledger details and attribution, manual-activity state, allowance revisions/executions and permanent retry/maintenance records | Login users, passwords, sessions, authentication keys, images, later writes or already-pruned transaction details |
 
 A separate directory on the same disk is not off-host disaster protection.
 Choose backup frequency, retention, encryption and private off-host storage to
@@ -148,9 +148,9 @@ so the data directory must already exist and be accessible to that identity.
 
 Proceed only after `financial_import_success`. The importer has no merge, wipe or
 reset option. It rejects existing financial state, incompatible format or
-configuration, invalid references and busy storage. Format version 2 rejects
+configuration, invalid references and busy storage. Format version 3 rejects
 unknown fields and files larger than 256 MiB; unsupported formats, including
-version 1, are rejected. Financial inserts are atomic;
+versions 1 and 2, are rejected. Financial inserts are atomic;
 a failed import cannot leave partially recovered financial records.
 
 Do not delete existing data or edit the snapshot to bypass an error. Diagnostics
@@ -206,6 +206,14 @@ permanent execution records prevent re-crediting already credited months.
    and allowance status. Keep the pre-upgrade backup until the upgrade and its
    recovery procedure have been accepted.
 
+The upgrade that removes the separate audit-event history permanently drops
+those events from the active database. Take a complete stopped-instance backup
+before upgrading; restoring it with a compatible earlier application is the way
+to recover that history. Existing financial snapshot files are left untouched,
+but version 2 snapshots are not importable by the new version. After a successful
+upgrade, create a new version 3 financial snapshot. Old exports may still contain
+audit data.
+
 If startup or verification fails, stop the application and preserve the failed
 state for diagnosis. Starting the old image does not undo schema migrations.
 Use an explicitly compatible image, or restore the complete pre-upgrade backup
@@ -231,9 +239,9 @@ does not create a new first Manager. Enter credentials directly into the termina
 never into chat or command arguments. Host access is privileged operator access;
 there is no email recovery.
 
-See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/ADR/ADR-0021-portable-financial-recovery.md)
+See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/ADR/ADR-0021-portable-financial-recovery.md)
 for format and safety details.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/wiki/operators/Backup-Restore-and-Upgrades.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/wiki/operators/Backup-Restore-and-Upgrades.md)

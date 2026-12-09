@@ -28,4 +28,4 @@ Financial exports are not full backups. Keep passwords out of Compose.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Release-Deployment.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/wiki/operators/Release-Deployment.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Release-Deployment.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/wiki/operators/Release-Deployment.md)

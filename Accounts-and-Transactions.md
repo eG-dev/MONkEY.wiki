@@ -162,15 +162,16 @@ older eligible transaction details are removed; this is not a rolling count of
 days and does not use the business timezone.
 
 Until the account is permanently deleted, the opening and exact current balance
-remain, along with financial audit and duplicate-posting protection.
+remain, along with durable manual-activity and duplicate-posting protection.
 Consequently, adding the opening to the remaining visible entries may no longer
 reproduce the balance. Missing expired details do not mean that their financial
 effects were reversed. Increasing retention later does not restore details
 already removed.
 
-Retention is not a backup and does not promise erasure of audits or historical
-backups. An expired transaction's retry identity cannot be reused to post again
-while the account exists.
+Retention is not a backup and does not erase historical backups or exports. Old
+backups and financial exports may still contain earlier audit data. An expired
+transaction's retry identity cannot be reused to post again while the account
+exists.
 For recovery options, see [Backup, Restore and Upgrades](https://github.com/eG-dev/MONkEY/wiki/Backup-Restore-and-Upgrades).
 
 ## Change an Account Image
@@ -186,11 +187,10 @@ the dialog and save.
 * Files must be at most 20 MiB (20,971,520 bytes), at most 16,384 pixels per side
   and at most 64 megapixels, so current phone photos work as they are.
 * The browser checks the selected file and sends the chosen square crop as a
-  PNG, not the original photo. The server validates the uploaded content,
-  applies orientation and scales larger images down to at most 512 pixels on
-  the longest side, preserving aspect ratio. It stores a fresh PNG without
-  source metadata and does not crop. A rejected replacement leaves the previous
-  saved image intact.
+  PNG of at most 512 pixels on each side, not the original photo. Direct server
+  uploads must also be PNGs within that size. The server validates the uploaded
+  content and stores a fresh PNG without source metadata. A rejected replacement
+  leaves the previous saved image intact.
 * Images require authentication. Managers can view active and retired account
   images; Members can view images only for their assigned active accounts.
 
@@ -211,12 +211,12 @@ setting on an instance with recorded money.
 
 For deployment or access errors, use [Troubleshooting](https://github.com/eG-dev/MONkEY/wiki/Troubleshooting). The
 authoritative technical rules are recorded in the
-[account](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/ADR/ADR-0009-shared-accounts.md),
-[access](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/ADR/ADR-0003-shared-instance-access.md),
-[money and history](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md),
-[currency](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/ADR/ADR-0011-currency-display-unit.md) and
-[image](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/ADR/ADR-0014-private-account-images.md) decisions.
+[account](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/ADR/ADR-0009-shared-accounts.md),
+[access](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/ADR/ADR-0003-shared-instance-access.md),
+[money and history](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md),
+[currency](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/ADR/ADR-0011-currency-display-unit.md) and
+[image](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/ADR/ADR-0014-private-account-images.md) decisions.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Accounts-and-Transactions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/a7c2bb84dab21cadd90d5241fd63fd8deb0c97f2/docs/wiki/users/Accounts-and-Transactions.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Accounts-and-Transactions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/wiki/users/Accounts-and-Transactions.md)
