@@ -16,9 +16,9 @@ and keep development, automated-test and image-review storage separate.
 
 ## Prerequisites and Locked Restore
 
-Install Git for Windows, PowerShell 7, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/global.json),
-and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/.github/workflows/ci.yml) and
-[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/app/web/package.json). Open a new PowerShell terminal after
+Install Git for Windows, PowerShell 7, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/global.json),
+and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/.github/workflows/ci.yml) and
+[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/app/web/package.json). Open a new PowerShell terminal after
 installation, clone the repository, and change to its root. Check the tools:
 
 ```powershell
@@ -132,8 +132,7 @@ node scripts/check-wiki.mjs
 The solution build includes the test-only RuntimeChecks executable used by
 integration scenarios. It is not a production HTTP testing interface. Runtime
 checks and browser tooling remain outside the shipped application image. CI
-builds RuntimeChecks again on the image job's separate runner before browser
-tests, rather than relying on another job's local build output.
+builds RuntimeChecks on each E2E runner before browser tests, rather than relying on another job's local build output.
 
 For an EF schema change, inspect the existing migrations and snapshot first,
 then generate the migration using the pinned tool:
@@ -198,20 +197,22 @@ validation. Repository checks, including script tests on Linux, and application 
 run in parallel; production image verification follows only when both succeed.
 Windows-specific helper behavior is not covered by CI. The `full-e2e` PR label
 requests full coverage. Pushes to `main`, manual verification, release verification
-and image-export runs use the full suite. See the
-[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/ADR/ADR-0005-e2e-first-verification.md).
+and image-export runs split the full suite across three parallel Playwright shards.
+Each runner loads the same candidate image built once for the run. The release
+artifact is exported from that candidate only after all shards pass. See the
+[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0005-e2e-first-verification.md).
 
 Branch protection should require **Repository checks**, **Application builds**,
 and **Build and verify app image**. Remove the obsolete **Script tests** matrix
 checks from existing branch protection when adopting this configuration.
-Requiring only the image check is insufficient: GitHub can mark it skipped when
-a prerequisite fails.
+The image check keeps a stable name for both smoke and sharded runs and fails
+if its prerequisites fail or are skipped.
 
 ## Investigate Failures
 
 Reports are under `tests/e2e/playwright-report/`; screenshots, retained failure
 traces and fixture diagnostics are under `tests/e2e/test-results/`. These paths
-are ignored by Git. CI uploads diagnostics as `test-results` with seven-day
+are ignored by Git. CI uploads diagnostics per runner as `test-results-<job-index>-attempt-<attempt>` with seven-day
 retention. Review them before rerunning or changing the test.
 
 Retries are zero. Do not hide a failure with retries, arbitrary delays or mocked
@@ -239,7 +240,7 @@ npm --prefix tests/e2e test
 docker stop playwright-browser
 ```
 
-The [synthetic financial scenario catalog](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/tests/fixtures/financial-snapshots/README.md)
+The [synthetic financial scenario catalog](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/tests/fixtures/financial-snapshots/README.md)
 describes isolated test instances and the explicitly confirmed destructive
 development-volume reset.
 
@@ -249,7 +250,7 @@ screenshots and public issues.
 
 ## Review a Pending Release
 
-The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/.github/workflows/ghcr-prerelease.yml) runs full
+The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/.github/workflows/ghcr-prerelease.yml) runs full
 verification and exports a `verified-image` Actions artifact before its protected
 `release` environment approval. That artifact contains `verified-image.tar.gz`,
 image inspection, build metadata, Compose/deployment records, deployment guidance
@@ -270,4 +271,4 @@ or proves real-host production readiness.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/wiki/contributors/Development-and-Testing.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/wiki/contributors/Development-and-Testing.md)

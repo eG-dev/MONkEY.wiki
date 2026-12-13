@@ -239,9 +239,9 @@ does not create a new first Manager. Enter credentials directly into the termina
 never into chat or command arguments. Host access is privileged operator access;
 there is no email recovery.
 
-See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/ADR/ADR-0021-portable-financial-recovery.md)
+See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0021-portable-financial-recovery.md)
 for format and safety details.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/e5e291442e96c7da423cb9e2f3cd9d319215335b/docs/wiki/operators/Backup-Restore-and-Upgrades.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/wiki/operators/Backup-Restore-and-Upgrades.md)
