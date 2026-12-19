@@ -1,8 +1,9 @@
 # Builds and Releases
 
-This page is the maintainer procedure for public prereleases of `eG-dev/MONkEY`.
-They publish tested Linux amd64 images to `ghcr.io/eg-dev/monkey`. Stable releases,
-`latest` and convenience aliases are not enabled.
+This page is the maintainer procedure for public releases of `eG-dev/MONkEY`.
+They publish tested Linux amd64 images to `ghcr.io/eg-dev/monkey`.
+Stable releases also maintain the major, major.minor and `latest` image aliases;
+prereleases do not change them.
 
 Operators should use [Getting Started](https://github.com/eG-dev/MONkEY/wiki/Getting-Started) and the
 matching release bundle. Contributors should use
@@ -10,14 +11,14 @@ matching release bundle. Contributors should use
 
 ## Verification and Build Identity
 
-[CI](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/.github/workflows/ci.yml) owns repository checks, application builds
+[CI](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/.github/workflows/ci.yml) owns repository checks, application builds
 and production-image verification. The E2E scope and branch-protection checks are
 documented in [Development and Testing](https://github.com/eG-dev/MONkEY/wiki/Development-and-Testing#coverage-and-ci-gates).
 Routine local builds and tests do not replace the artifact produced and retained
 by release verification.
 
 The application version comes from
-[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/app/web/package.json); both version fields in its
+[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/app/web/package.json); both version fields in its
 lockfile must match. Use the maintained wrapper for local image checks:
 
 ```sh
@@ -28,9 +29,9 @@ The wrapper prepares build metadata and local notices, builds
 `pocket-monkey:local`, and detects input drift. Release identity must be clean and
 match the selected tag, version, source revision, repository URL and Linux amd64
 image labels. See the [build identity
-decision](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/docs/ADR/ADR-0019-build-identity-and-about-assets.md).
+decision](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/docs/ADR/ADR-0019-build-identity-and-about-assets.md).
 
-## Prepare a Prerelease
+## Prepare a Release
 
 Before tagging, confirm:
 
@@ -58,10 +59,8 @@ on `main`:
    committed SBOM and notice inputs before creating an annotated tag at that
    exact current `main` commit.
 
-The GitHub App's tag push starts the existing prerelease workflow automatically;
-do not dispatch it again. A stable version tag is created without starting a
-publication workflow: stable publication is not enabled. Neither action approves
-publishing or moves an existing tag.
+The GitHub App's tag push starts the release workflow automatically; do not
+dispatch it again. Neither action approves publishing or moves an existing tag.
 
 To enable the workflow, allow GitHub Actions to create pull requests in repository
 settings. Install a dedicated GitHub App on this repository with **Contents: read
@@ -74,11 +73,11 @@ private key outside the repository. The existing protected `release` environment
 and publication approval remain separate.
 
 If PR creation fails after the branch is pushed, inspect the run and open a PR
-for that branch manually. If tagging succeeds but the prerelease run does not
-start, inspect Actions and manually dispatch the prerelease workflow on the
+for that branch manually. If tagging succeeds but the release run does not
+start, inspect Actions and manually dispatch the release workflow on the
 existing tag; do not recreate or move the tag.
 
-The [prerelease helper](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/scripts/invoke-prerelease.mjs) remains an
+The [prerelease helper](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/scripts/invoke-prerelease.mjs) remains an
 alternative for local preparation and tagging:
 
 ```sh
@@ -106,7 +105,7 @@ git push origin v0.1.0-beta.3
 
 Use a fresh version; the package/image version omits `v` and the Git tag includes
 it. Do not create routine release branches. Follow
-[GitHub delivery](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/docs/ADR/ADR-0006-github-delivery.md) for maintenance and
+[GitHub delivery](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/docs/ADR/ADR-0006-github-delivery.md) for maintenance and
 immutable-release rules.
 
 ## Distribution Check Before Tagging
@@ -120,17 +119,17 @@ immutable-release rules.
 3. Repeat the check if relevant inputs change. Actions artifacts are downloadable
    before publication approval, so distribution obligations apply before export.
 
-Use the [notice maintenance guide](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/notices/README.md) and
-[notice decision](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/docs/ADR/ADR-0020-shipped-component-inventory.md). A dependency
+Use the [notice maintenance guide](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/notices/README.md) and
+[notice decision](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/docs/ADR/ADR-0020-shipped-component-inventory.md). A dependency
 graph, About overview or successful audit is not a complete rights review.
 
 ## Review Before Approval
 
-The [GHCR prerelease workflow](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/.github/workflows/ghcr-prerelease.yml):
+The [GHCR release workflow](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/.github/workflows/ghcr-prerelease.yml):
 
 1. Validates the protected tag, package version, revision and ancestry from `main`.
 2. Reuses full CI to test and export the actual image as `verified-image`.
-3. Prepares or preserves a draft prerelease and shows the candidate summary.
+3. Prepares or preserves the matching draft release and shows the candidate summary.
 4. Waits on the protected `release` environment.
 
 Before approval:
@@ -161,8 +160,13 @@ not replace automation or prove real-host production readiness.
 
 After approval, the privileged job downloads the same artifact, verifies checksums
 and image identity, pushes only the immutable version tag, verifies an anonymous
-digest pull, attaches the deployment assets and publishes the reviewed prerelease.
-It does not rebuild the image or advance stable aliases.
+digest pull, attaches the deployment assets and publishes the reviewed release.
+It does not rebuild the image. For stable releases, it advances the major,
+major.minor and `latest` aliases only when their existing stable image versions
+are older; unknown or conflicting alias identities stop publication. Publishing
+jobs are serialized to prevent concurrent releases moving aliases backward.
+GitHub determines the latest stable release using its legacy version and date
+selection; prereleases are never marked latest.
 
 The release contains:
 
@@ -186,8 +190,11 @@ not an SBOM or cryptographic attestation. Operator procedures belong in
   version and full verification.
 * A failed unpublished attempt may move its tag only under the explicit
   owner-authorized exception in [GitHub
-  delivery](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/docs/ADR/ADR-0006-github-delivery.md#release-identity-and-maintenance).
-  Reconcile stale draft metadata, retain run history and keep tag protection.
+  delivery](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/docs/ADR/ADR-0006-github-delivery.md#release-identity-and-maintenance).
+  First confirm no versioned GHCR image, public release or distributed assets
+  exist. Reconcile stale draft metadata, retain run history and keep tag
+  protection. Merge the required workflow changes into `main` and verify the
+  new commit before moving the tag with an authorized ruleset bypass.
 
 After publication, rehearse the digest-pinned bundle on the intended HTTPS host,
 including persistent storage, restarts, jobs and complete backup/restore. A
@@ -195,7 +202,7 @@ successful publish and anonymous pull still do not establish production readines
 
 ## Wiki Publication
 
-[Wiki sources](https://github.com/eG-dev/MONkEY/wiki/Home) and the [navigation manifest](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/docs/wiki/navigation.json) are
+[Wiki sources](https://github.com/eG-dev/MONkEY/wiki/Home) and the [navigation manifest](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/docs/wiki/navigation.json) are
 authoritative in this repository. Preview and validate them with:
 
 ```sh
@@ -212,10 +219,10 @@ git -c core.autocrlf=false clone https://github.com/eG-dev/MONkEY.wiki.git .loca
 ```
 
 Preview output stays under `.local/wiki-preview`. The
-[trusted-main workflow](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/.github/workflows/wiki-publish.yml) validates
+[trusted-main workflow](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/.github/workflows/wiki-publish.yml) validates
 without credentials before a narrowly scoped publication step. Do not broaden its
 credentials to bypass conflicting edits, missing managed files or unsafe paths.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/maintainers/Builds-and-Releases.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/docs/wiki/maintainers/Builds-and-Releases.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/maintainers/Builds-and-Releases.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/1dd4c44fbb1360075e4eb9e9bd32e40e9c0df0d1/docs/wiki/maintainers/Builds-and-Releases.md)
