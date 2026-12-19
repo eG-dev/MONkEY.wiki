@@ -16,9 +16,9 @@ and keep development, automated-test and image-review storage separate.
 
 ## Prerequisites and Locked Restore
 
-Install Git for Windows, PowerShell 7, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/global.json),
-and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/.github/workflows/ci.yml) and
-[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/app/web/package.json). Open a new PowerShell terminal after
+Install Git for Windows, PowerShell 7, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/global.json),
+and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/.github/workflows/ci.yml) and
+[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/app/web/package.json). Open a new PowerShell terminal after
 installation, clone the repository, and change to its root. Check the tools:
 
 ```powershell
@@ -200,7 +200,7 @@ requests full coverage. Pushes to `main`, manual verification, release verificat
 and image-export runs split the full suite across three parallel Playwright shards.
 Each runner loads the same candidate image built once for the run. The release
 artifact is exported from that candidate only after all shards pass. See the
-[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/ADR/ADR-0005-e2e-first-verification.md).
+[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/docs/ADR/ADR-0005-e2e-first-verification.md).
 
 Branch protection should require **Repository checks**, **Application builds**,
 and **Build and verify app image**. Remove the obsolete **Script tests** matrix
@@ -240,7 +240,7 @@ npm --prefix tests/e2e test
 docker stop playwright-browser
 ```
 
-The [synthetic financial scenario catalog](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/tests/fixtures/financial-snapshots/README.md)
+The [synthetic financial scenario catalog](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/tests/fixtures/financial-snapshots/README.md)
 describes isolated test instances and the explicitly confirmed destructive
 development-volume reset.
 
@@ -250,7 +250,7 @@ screenshots and public issues.
 
 ## Review a Pending Release
 
-The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/.github/workflows/ghcr-prerelease.yml) runs full
+The [prerelease workflow](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/.github/workflows/ghcr-prerelease.yml) runs full
 verification and exports a `verified-image` Actions artifact before its protected
 `release` environment approval. That artifact contains `verified-image.tar.gz`,
 image inspection, build metadata, Compose/deployment records, deployment guidance
@@ -271,4 +271,4 @@ or proves real-host production readiness.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/wiki/contributors/Development-and-Testing.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/b60412ccd1b0ab94d4b2e4dd0c6825c8b2b8f647/docs/wiki/contributors/Development-and-Testing.md)
