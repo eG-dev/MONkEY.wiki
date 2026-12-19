@@ -43,7 +43,7 @@ without gaining financial-write permissions.
 
 Currency is an instance-wide display unit. Changing EUR to USD relabels values;
 it never performs conversion or silently rewrites financial history. Follow the
-[currency decision](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0011-currency-display-unit.md).
+[currency decision](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/ADR/ADR-0011-currency-display-unit.md).
 
 Timestamps remain UTC. Allowance periods and the daily export slot use `TZ`,
 independently of browser timezone. The backend reads `TZ` explicitly; changing
@@ -55,7 +55,7 @@ Retention uses UTC calendar months, independently of `TZ`. Cleanup runs at start
 and daily, preserving balances, openings and durable financial safety records.
 Increasing retention cannot recover deleted transaction details. Set it to `0`
 before starting a restored database if automatic pruning must stay disabled.
-See the [retention decision](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
+See the [retention decision](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md).
 
 The default changed from 24 to 6 months. Before upgrading an installation without
 an explicit value, set `MONKEY_TRANSACTION_RETENTION_MONTHS` to `24` if the
@@ -145,4 +145,4 @@ Copy them off-host, but also maintain full-volume backups. See the
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/wiki/operators/Configuration.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Configuration.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/wiki/operators/Configuration.md)

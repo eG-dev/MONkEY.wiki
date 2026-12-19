@@ -211,12 +211,12 @@ setting on an instance with recorded money.
 
 For deployment or access errors, use [Troubleshooting](https://github.com/eG-dev/MONkEY/wiki/Troubleshooting). The
 authoritative technical rules are recorded in the
-[account](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0009-shared-accounts.md),
-[access](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0003-shared-instance-access.md),
-[money and history](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md),
-[currency](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0011-currency-display-unit.md) and
-[image](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/ADR/ADR-0014-private-account-images.md) decisions.
+[account](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/ADR/ADR-0009-shared-accounts.md),
+[access](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/ADR/ADR-0003-shared-instance-access.md),
+[money and history](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/ADR/ADR-0012-manual-transactions-and-signed-balances.md),
+[currency](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/ADR/ADR-0011-currency-display-unit.md) and
+[image](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/ADR/ADR-0014-private-account-images.md) decisions.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Accounts-and-Transactions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/59ae3821b548698b22b52ed464e61fc80fd6a4ba/docs/wiki/users/Accounts-and-Transactions.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Accounts-and-Transactions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/b899e88de097a76a1611aa6a9b55df40398182dc/docs/wiki/users/Accounts-and-Transactions.md)
