@@ -73,8 +73,8 @@ before ordinary protected access.
 ## Edit Access or Disable a User
 
 In user administration, open the actions menu for the intended user and choose
-edit. You can change their display name, role and active status. The username is
-not editable in this dialog. Review the intended person and save.
+edit. You can change their display name, role and active status. Usernames cannot
+be changed after creation. Review the intended person and save.
 
 Saving a user edit revokes that user's existing sessions on their next request,
 including when only the display name changes. Role changes therefore take effect
@@ -143,9 +143,9 @@ and business timezone separately through [Configuration](https://github.com/eG-d
 See [Accounts and Transactions](https://github.com/eG-dev/MONkEY/wiki/Accounts-and-Transactions) and
 [Monthly Allowances](https://github.com/eG-dev/MONkEY/wiki/Monthly-Allowances) for the financial workflows. The
 authoritative access rules are recorded in
-[shared-instance access](https://github.com/eG-dev/MONkEY/blob/73cf14f51d7315bdb2f4deaf2da90763b5440684/docs/ADR/ADR-0003-shared-instance-access.md) and
-[local authentication](https://github.com/eG-dev/MONkEY/blob/73cf14f51d7315bdb2f4deaf2da90763b5440684/docs/ADR/ADR-0008-local-authentication.md).
+[shared-instance access](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/docs/ADR/ADR-0003-shared-instance-access.md) and
+[local authentication](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/docs/ADR/ADR-0008-local-authentication.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/73cf14f51d7315bdb2f4deaf2da90763b5440684/docs/wiki/users/Users-and-Access.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/docs/wiki/users/Users-and-Access.md)
