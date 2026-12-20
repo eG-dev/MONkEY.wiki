@@ -143,9 +143,9 @@ and business timezone separately through [Configuration](https://github.com/eG-d
 See [Accounts and Transactions](https://github.com/eG-dev/MONkEY/wiki/Accounts-and-Transactions) and
 [Monthly Allowances](https://github.com/eG-dev/MONkEY/wiki/Monthly-Allowances) for the financial workflows. The
 authoritative access rules are recorded in
-[shared-instance access](https://github.com/eG-dev/MONkEY/blob/f28bd8280d903f31e123d017f0fb265796af108d/docs/ADR/ADR-0003-shared-instance-access.md) and
-[local authentication](https://github.com/eG-dev/MONkEY/blob/f28bd8280d903f31e123d017f0fb265796af108d/docs/ADR/ADR-0008-local-authentication.md).
+[shared-instance access](https://github.com/eG-dev/MONkEY/blob/73cf14f51d7315bdb2f4deaf2da90763b5440684/docs/ADR/ADR-0003-shared-instance-access.md) and
+[local authentication](https://github.com/eG-dev/MONkEY/blob/73cf14f51d7315bdb2f4deaf2da90763b5440684/docs/ADR/ADR-0008-local-authentication.md).
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/f28bd8280d903f31e123d017f0fb265796af108d/docs/wiki/users/Users-and-Access.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/users/Users-and-Access.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/73cf14f51d7315bdb2f4deaf2da90763b5440684/docs/wiki/users/Users-and-Access.md)
