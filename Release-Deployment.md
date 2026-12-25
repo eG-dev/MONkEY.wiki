@@ -1,7 +1,6 @@
 # Release Deployment Quick Reference
 
-Use this quick reference with an extracted release bundle. Linux amd64
-pre-releases. For detailed
+Use this quick reference with an extracted Linux amd64 release bundle. For detailed
 setup and recovery, use the Getting Started and Backup, Restore and Upgrades
 guides; each release bundle links to the matching source revision.
 
@@ -28,4 +27,4 @@ Financial exports are not full backups. Keep passwords out of Compose.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Release-Deployment.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/docs/wiki/operators/Release-Deployment.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Release-Deployment.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/wiki/operators/Release-Deployment.md)

@@ -6,7 +6,7 @@ and keep development, automated-test and image-review storage separate.
 
 ## Choose an Environment
 
-* For source changes, run Angular SSR and the real .NET backend locally with
+* For source changes, run the Blazor host locally with
   watching enabled.
 * For manual review of a pending release artifact or a published container, use
   a separate Docker instance and data volume; do not rebuild the candidate.
@@ -16,9 +16,9 @@ and keep development, automated-test and image-review storage separate.
 
 ## Prerequisites and Locked Restore
 
-Install Git for Windows, PowerShell 7, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/global.json),
-and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/.github/workflows/ci.yml) and
-[app/web/package.json](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/app/web/package.json). Open a new PowerShell terminal after
+Install Git for Windows, PowerShell 7, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/global.json),
+and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/.github/workflows/ci.yml) and
+[package.json](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/package.json). Open a new PowerShell terminal after
 installation, clone the repository, and change to its root. Check the tools:
 
 ```powershell
@@ -39,7 +39,7 @@ absolute executable path in PowerShell before running that checker, for example
 `$env:JQ_EXECUTABLE = 'C:\tools\jq\jq.exe'` using your actual path.
 
 ```powershell
-npm --prefix app/web ci --ignore-scripts
+npm ci --ignore-scripts
 npm --prefix tests/e2e ci --ignore-scripts
 dotnet tool restore --configfile NuGet.Config
 dotnet restore PocketMonkey.slnx --locked-mode --configfile NuGet.Config
@@ -66,24 +66,27 @@ instead. It resets the password and requires a change at login.
 
 ## Start Source Development
 
+In VS Code, open the repository root with the C# extension installed. Press F5
+to build and start POCKET MONkEY. This uses the same local database and port
+as the watch command below. Run one at a time.
+
 ```powershell
-npm --prefix app/web run dev
+npm run dev
 ```
 
-The launcher starts `dotnet watch` and Angular's SSR development server, prints
-the public origin and resolved persistent data directory, and stops both process
-trees on Ctrl+C. An unexpected child exit stops the other process too.
-Confirm the resolved data directory is this checkout's `.local\dev`.
+Edit Blazor styles in [Styles](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/app/PocketMonkey.Host/Styles) using SCSS.
+AspNetCore.SassCompiler compiles `app.scss` and its modules into `wwwroot/css/app.css`
+during the .NET build. Release builds compress the CSS. No separate Sass installation is required.
 
-Open `http://127.0.0.1:4180` and sign in with the Manager credentials. The backend
-listens on loopback port `5180`; development OpenAPI is at
-`http://127.0.0.1:5180/openapi/v1.json`. Local data lives in `.local\dev`.
+The launcher runs `dotnet watch` with persistent data in `.local/dev`.
+Open `http://127.0.0.1:4180` and sign in with the Manager credentials.
+Development OpenAPI is available at `http://127.0.0.1:4180/openapi/v1.json`.
 
 Occupied ports fail startup without terminating another process. Choose unused
 ports if needed:
 
 ```powershell
-npm --prefix app/web run dev -- --web-port 4182 --backend-port 5182
+npm run dev -- --web-port 4182
 ```
 
 The launcher defaults to German, EUR and Europe/Berlin unless their supported
@@ -97,9 +100,9 @@ an executable can remain locked. After restoring dependencies:
 
 ```powershell
 dotnet build PocketMonkey.slnx --configuration Release -p:RestoreLockedMode=true
-npm --prefix app/web run check:catalogs
-npm --prefix app/web run check:about
-npm --prefix app/web run build
+npm run check:catalogs
+npm run check:about
+npm run build
 npm --prefix tests/e2e run check
 ```
 
@@ -139,7 +142,7 @@ then generate the migration using the pinned tool:
 
 ```powershell
 dotnet tool restore
-dotnet ef migrations add <Name> --project app/backend/PocketMonkey.Storage --startup-project app/backend/PocketMonkey.Host --context PocketMonkeyDbContext --output-dir Migrations --namespace PocketMonkey.Storage.Migrations
+dotnet ef migrations add <Name> --project app/PocketMonkey.Storage --startup-project app/PocketMonkey.Host --context PocketMonkeyDbContext --output-dir Migrations --namespace PocketMonkey.Storage.Migrations
 node scripts/test-migration-layout.mjs
 ```
 
@@ -153,7 +156,7 @@ Build through the repository wrapper so build identity and local notice assets
 are prepared consistently:
 
 ```powershell
-npm --prefix app/web run build:image
+npm run build:image
 npm --prefix tests/e2e exec -- playwright install chromium
 npm --prefix tests/e2e run test:smoke
 ```
@@ -163,7 +166,7 @@ failed browser download as a passing setup or bypass TLS checks to complete it.
 
 The default application image is `pocket-monkey:local`. Fixtures use fresh
 containers, volumes and dynamically assigned loopback ports, not your running
-development database. They exercise the real Web-BFF, backend, authentication
+development database. They exercise the real Blazor UI, application services, authentication
 and persistence. Test HTTPS proxies use isolated test certificates; their
 certificate exception is not production deployment guidance.
 
@@ -200,7 +203,7 @@ requests full coverage. Pushes to `main`, manual verification, release verificat
 and image-export runs split the full suite across three parallel Playwright shards.
 Each runner loads the same candidate image built once for the run. The release
 artifact is exported from that candidate only after all shards pass. See the
-[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/docs/ADR/ADR-0005-e2e-first-verification.md).
+[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/ADR/ADR-0005-e2e-first-verification.md).
 
 Branch protection should require **Repository checks**, **Application builds**,
 and **Build and verify app image**. Remove the obsolete **Script tests** matrix
@@ -240,7 +243,7 @@ npm --prefix tests/e2e test
 docker stop playwright-browser
 ```
 
-The [synthetic financial scenario catalog](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/tests/fixtures/financial-snapshots/README.md)
+The [synthetic financial scenario catalog](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/tests/fixtures/financial-snapshots/README.md)
 describes isolated test instances and the explicitly confirmed destructive
 development-volume reset.
 
@@ -250,7 +253,7 @@ screenshots and public issues.
 
 ## Review a Pending Release
 
-The [release workflow](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/.github/workflows/ghcr-release.yml) runs full
+The [release workflow](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/.github/workflows/ghcr-release.yml) runs full
 verification and attests a `release-bundle-<attempt>` Actions artifact before its
 protected `release` environment approval. That archive contains `verified-image.tar.gz`,
 image inspection, build metadata, Compose/deployment records, deployment guidance
@@ -271,4 +274,4 @@ or proves real-host production readiness.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/docs/wiki/contributors/Development-and-Testing.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/wiki/contributors/Development-and-Testing.md)

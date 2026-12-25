@@ -139,7 +139,7 @@ From the recovery deployment's configured release directory, replace the absolut
 host directory and snapshot filename in this command:
 
 ```sh
-docker compose -f compose.yaml run --rm --no-deps --user 10001:10001 --entrypoint dotnet --volume /absolute/private/snapshots:/recovery:ro app /app/backend/PocketMonkey.Host.dll import-financial /recovery/snapshot.json
+docker compose -f compose.yaml run --rm --no-deps --user 10001:10001 --entrypoint dotnet --volume /absolute/private/snapshots:/recovery:ro app /app/PocketMonkey.Host.dll import-financial /recovery/snapshot.json
 ```
 
 If `USERMAP_UID` or `USERMAP_GID` is customized, use that configured pair after
@@ -227,7 +227,7 @@ For an existing Manager who cannot sign in, run the interactive operator command
 against the running intended instance:
 
 ```sh
-docker compose -f compose.yaml exec --user 10001:10001 app dotnet /app/backend/PocketMonkey.Host.dll recover-manager
+docker compose -f compose.yaml exec --user 10001:10001 app dotnet /app/PocketMonkey.Host.dll recover-manager
 ```
 
 If `USERMAP_UID` or `USERMAP_GID` is customized, use that configured pair after
@@ -239,9 +239,9 @@ does not create a new first Manager. Enter credentials directly into the termina
 never into chat or command arguments. Host access is privileged operator access;
 there is no email recovery.
 
-See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/docs/ADR/ADR-0021-portable-financial-recovery.md)
+See the [recovery decision](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/ADR/ADR-0021-portable-financial-recovery.md)
 for format and safety details.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/be56b2f95901c90f3cdc462e3442a90aa6a94188/docs/wiki/operators/Backup-Restore-and-Upgrades.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/operators/Backup-Restore-and-Upgrades.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/wiki/operators/Backup-Restore-and-Upgrades.md)
