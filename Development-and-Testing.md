@@ -16,9 +16,9 @@ and keep development, automated-test and image-review storage separate.
 
 ## Prerequisites and Locked Restore
 
-Install Git for Windows, PowerShell 7, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/global.json),
-and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/.github/workflows/ci.yml) and
-[package.json](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/package.json). Open a new PowerShell terminal after
+Install Git for Windows, PowerShell 7, the .NET SDK selected by [global.json](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/global.json),
+and the Node/npm versions pinned in [CI](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/.github/workflows/ci.yml) and
+[package.json](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/package.json). Open a new PowerShell terminal after
 installation, clone the repository, and change to its root. Check the tools:
 
 ```powershell
@@ -74,7 +74,7 @@ as the watch command below. Run one at a time.
 npm run dev
 ```
 
-Edit Blazor styles in [Styles](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/app/PocketMonkey.Host/Styles) using SCSS.
+Edit Blazor styles in [Styles](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/app/PocketMonkey.Host/Styles) using SCSS.
 AspNetCore.SassCompiler compiles `app.scss` and its modules into `wwwroot/css/app.css`
 during the .NET build. Release builds compress the CSS. No separate Sass installation is required.
 
@@ -203,7 +203,7 @@ requests full coverage. Pushes to `main`, manual verification, release verificat
 and image-export runs split the full suite across three parallel Playwright shards.
 Each runner loads the same candidate image built once for the run. The release
 artifact is exported from that candidate only after all shards pass. See the
-[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/ADR/ADR-0005-e2e-first-verification.md).
+[E2E-first decision](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/docs/ADR/ADR-0005-e2e-first-verification.md).
 
 Branch protection should require **Repository checks**, **Application builds**,
 and **Build and verify app image**. Remove the obsolete **Script tests** matrix
@@ -243,7 +243,7 @@ npm --prefix tests/e2e test
 docker stop playwright-browser
 ```
 
-The [synthetic financial scenario catalog](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/tests/fixtures/financial-snapshots/README.md)
+The [synthetic financial scenario catalog](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/tests/fixtures/financial-snapshots/README.md)
 describes isolated test instances and the explicitly confirmed destructive
 development-volume reset.
 
@@ -253,7 +253,7 @@ screenshots and public issues.
 
 ## Review a Pending Release
 
-The [release workflow](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/.github/workflows/ghcr-release.yml) runs full
+The [release workflow](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/.github/workflows/ghcr-release.yml) runs full
 verification and attests a `release-bundle-<attempt>` Actions artifact before its
 protected `release` environment approval. That archive contains `verified-image.tar.gz`,
 image inspection, build metadata, Compose/deployment records, deployment guidance
@@ -274,4 +274,4 @@ or proves real-host production readiness.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/wiki/contributors/Development-and-Testing.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Development-and-Testing.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/docs/wiki/contributors/Development-and-Testing.md)

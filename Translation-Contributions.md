@@ -10,9 +10,9 @@ repository root.
 
 ## Edit the Catalogs
 
-* [English resources](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/app/PocketMonkey.Host/Components/Localization/DisplayText.resx) provide the fallback.
-* [German resources](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/app/PocketMonkey.Host/Components/Localization/DisplayText.de.resx) must cover every key.
-* [DisplayText](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/app/PocketMonkey.Host/Components/Localization/DisplayText.cs) selects the formatting culture.
+* [English resources](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/app/PocketMonkey.Host/Components/Localization/DisplayText.resx) provide the fallback.
+* [German resources](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/app/PocketMonkey.Host/Components/Localization/DisplayText.de.resx) must cover every key.
+* [DisplayText](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/app/PocketMonkey.Host/Components/Localization/DisplayText.cs) selects the formatting culture.
 
 Edit these resources directly. Avoid editing generated assets, build output or the published Wiki. Include headings, buttons,
 validation, notifications, tooltips, accessible names, empty/error/loading states
@@ -35,11 +35,13 @@ not translation catalogs.
 ## Validate and Review
 
 ```sh
-npm run check:catalogs
+dotnet run --file scripts/CheckCatalogs.cs
 dotnet build PocketMonkey.slnx
 ```
 
-The catalog checker verifies structure, key completeness, non-empty messages,
+Run the checker from the repository root with the .NET SDK. The existing
+`npm run check:catalogs` command runs the same check.
+It verifies structure, key completeness, non-empty messages,
 XML syntax and placeholder compatibility. It does not verify wording or layout.
 
 Run the affected workflow in German and English. Check mobile and desktop,
@@ -77,10 +79,10 @@ or business periods. English uses `en-US`, German uses `de-DE`; German remains t
 instance default, independently of the English missing-key fallback.
 
 See [Configuration](https://github.com/eG-dev/MONkEY/wiki/Configuration) and the
-[language and timezone decision](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/ADR/ADR-0004-language-and-timezone.md).
+[language and timezone decision](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/docs/ADR/ADR-0004-language-and-timezone.md).
 Describe the wording or support change, checks run, layout review and remaining
 limitations in the pull request.
 
 ---
 
-[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Translation-Contributions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/38eb6283c4f373edee8e0ed39ef2bab10cce738b/docs/wiki/contributors/Translation-Contributions.md)
+[Edit source](https://github.com/eG-dev/MONkEY/edit/main/docs/wiki/contributors/Translation-Contributions.md) | [Source snapshot](https://github.com/eG-dev/MONkEY/blob/84f284858696236f5b0512e9946774911a02a4fc/docs/wiki/contributors/Translation-Contributions.md)
